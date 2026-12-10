@@ -155,5 +155,5 @@ tables in `outputs/tables/`.
 | [docs/01_source_inventory.md](01_source_inventory.md) | Every source, what was verified in it, and the reasons for each change from the proposal |
 | [docs/03_early_rollout.md](03_early_rollout.md) | The extension back to December 2020: the allocation, its tests, and what depends on it |
 | [site/index.html](../site/index.html) | Interactive version: county map through time, county comparison, charts |
-| [README.md](../README.md) | Project layout, the commands that reproduce every step, and how to trace a number to its source file |
+| [DETAILS.md](../DETAILS.md) | Project layout, the commands that reproduce every step, and how to trace a number to its source file |
 | [outputs/tables/county_results.csv](../outputs/tables/county_results.csv) | One row per county: recorded coverage, change, modelled relative uptake with intervals |
