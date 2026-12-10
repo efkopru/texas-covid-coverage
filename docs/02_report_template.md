@@ -582,7 +582,7 @@ share, {{v:sens_inc}} for income and {{v:sens_case}} for recent cases.
 
 ## 8. Reproducing and tracing results
 
-[README.md](../README.md) lists the commands. Every raw file is in `data/raw/` with its address and SHA-256 in
+[DETAILS.md](../DETAILS.md#reproducing-the-analysis) lists the commands. Every raw file is in `data/raw/` with its address and SHA-256 in
 [data/raw/MANIFEST.csv](../data/raw/MANIFEST.csv). The numbers in this report's tables are produced by
 [R/10_report_tables.R](../R/10_report_tables.R) from the CSV files in `outputs/tables/`; the figures and their data
 by [R/08_outputs.R](../R/08_outputs.R).
