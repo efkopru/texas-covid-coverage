@@ -17,7 +17,7 @@
 #   rerun_changed_values.csv   values quoted in the documents that came out differently
 #   rerun_repeat_fit.csv       one model fitted four times
 #   rerun_validation_verdicts.csv   with "full": per experiment, how many comparisons between models keep their verdict
-#   rerun_summary.csv          the figures and sentences quoted in the README and the documents ({{v:rr_key}})
+#   rerun_summary.csv          the figures and sentences quoted in the README, DETAILS.md and the documents ({{v:rr_key}})
 # With "quick" the out-of-sample experiments are not fitted again. The values that the documents quote from
 # them then cannot differ and are reported as not compared. Because that says less than a full run, "quick"
 # does not replace the stored tables of a full run unless "force" is added.
@@ -311,7 +311,7 @@ fwrite(rep4, file.path(DIR_TAB, "rerun_repeat_fit.csv"))
 print(rep4)
 
 # ---------------------------------------------------------------------------
-# Figures and sentences quoted in the README and the documents
+# Figures and sentences quoted in the README, DETAILS.md and the documents
 # ---------------------------------------------------------------------------
 g <- function(label, col) dif[quantity == label][[col]]
 nd <- allq[document == "main report" & name == "n_distinct"]
