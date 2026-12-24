@@ -146,7 +146,7 @@ the sources forced four changes.
 - **Approximate inference.** R-INLA approximates the posterior. A second approximation gave the same estimates, but
   no simulation-based (MCMC) fit was run to confirm them.
 - **Refitting does not give identical numbers.** When the models were fitted again on {{v:rr_date}}, no hazard
-  ratio moved by more than {{v:rr_hr_max}}, and {{v:rr_n_changed}} of {{v:rr_n_values}} other values changed, by at
+  ratio moved by more than {{v:rr_hr_max}}, and {{v:rr_n_changed}} of {{v:rr_n_values}} values compared changed, by at
   most {{v:rr_units_max}} units in the last printed digit. {{v:rr_note_short}}
 
 ## Where to find everything

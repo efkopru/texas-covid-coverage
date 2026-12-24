@@ -153,9 +153,9 @@ the sources forced four changes.
   political preference and ethnic composition. Only population density was tested (finding 5).
 - **Approximate inference.** R-INLA approximates the posterior. A second approximation gave the same estimates, but
   no simulation-based (MCMC) fit was run to confirm them.
-- **Refitting does not give identical numbers.** When the models were fitted again on 24 November 2026, no hazard
-  ratio moved by more than 0.0013, and 29 of 510 other values changed, by at
-  most 5 units in the last printed digit. The prediction checks were run again as well: their mean scores changed by at most 2.6%, but which model forecast the next interval better did not repeat.
+- **Refitting does not give identical numbers.** When the models were fitted again on 24 December 2026, no hazard
+  ratio moved by more than 0.0005, and 31 of 545 values compared changed, by at
+  most 8 units in the last printed digit. The prediction checks were run again as well: their mean scores changed by at most 2.1%, and 136 of 146 comparisons between models led to the same conclusion.
 
 ## Where to find everything
 

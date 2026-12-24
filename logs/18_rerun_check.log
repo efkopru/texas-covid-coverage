@@ -1,54 +1,56 @@
-21:19:30 | Copied code, derived data and stored tables to a temporary folder (72 MB) 
-21:19:30 | Fitting the models again in the copy: steps 6, 9 and 14 side by side 
-21:27:52 |   finished: 06_fit_models, 09_sensitivity, 14_early_models (8.4 minutes) 
-21:27:52 | Running the four out-of-sample experiments again in the copy (31 stored result files removed there) 
-22:00:55 |   finished: 07_validate_counties, 07_validate_regions, 07_validate_later_M0_M1_M2_M4, 07_validate_later_M3, 07_validate_forecast_M0_M1_M2_M4, 07_validate_forecast_M3 (33.1 minutes) 
-22:00:58 |   finished: 07_validate_summary (0.1 minutes) 
-22:00:58 | Rebuilding what depends on the fits 
-22:01:29 |   finished: 08_outputs (0.5 minutes) 
-22:01:35 |   finished: 14_early_models_tables (0.1 minutes) 
-22:01:47 |   finished: 15_early_outputs (0.2 minutes) 
-22:01:50 |   finished: 10_report_tables (0.1 minutes) 
+12:46:46 | Copied code, derived data and stored tables to a temporary folder (72 MB) 
+12:46:46 | Fitting the models again in the copy: steps 6, 9 and 14 side by side 
+12:53:20 |   finished: 06_fit_models, 09_sensitivity, 14_early_models (6.6 minutes) 
+12:53:20 | Running the four out-of-sample experiments again in the copy (31 stored result files removed there) 
+13:16:53 |   finished: 07_validate_counties, 07_validate_regions, 07_validate_later_M0_M1_M2_M4, 07_validate_later_M3, 07_validate_forecast_M0_M1_M2_M4, 07_validate_forecast_M3 (23.6 minutes) 
+13:16:56 |   finished: 07_validate_summary (0.1 minutes) 
+13:16:56 | Rebuilding what depends on the fits 
+13:17:21 |   finished: 08_outputs (0.4 minutes) 
+13:17:27 |   finished: 14_early_models_tables (0.1 minutes) 
+13:17:36 |   finished: 15_early_outputs (0.2 minutes) 
+13:17:39 |   finished: 10_report_tables (0.1 minutes) 
                                                                            quantity
                                                                              <char>
  1:                               Fixed-effect coefficients, all models (log scale)
  2:                                           Hazard ratios by period, all variants
  3:                                             Hazard ratios, sensitivity variants
- 4:                                 Variance and correlation parameters, all models
- 5:                                                          County relative uptake
- 6:                                         County relative uptake, interval bounds
- 7:                                             Modelled change in coverage, points
- 8:                          Modelled uptake per county and interval, % per 30 days
- 9:                                                Modelled uptake, interval bounds
-10:                                    County relative uptake by period (extension)
-11:            Out-of-sample experiments: mean CRPS by experiment and model, points
-12: Out-of-sample experiments: share of outcomes inside the 95% interval (fraction)
-13:    Out-of-sample experiments: paired differences in CRPS between models, points
+ 4:                                 Hazard ratios, population density and age bands
+ 5:                                 Variance and correlation parameters, all models
+ 6:                                                          County relative uptake
+ 7:                                         County relative uptake, interval bounds
+ 8:                                             Modelled change in coverage, points
+ 9:                          Modelled uptake per county and interval, % per 30 days
+10:                                                Modelled uptake, interval bounds
+11:                                    County relative uptake by period (extension)
+12:            Out-of-sample experiments: mean CRPS by experiment and model, points
+13: Out-of-sample experiments: share of outcomes inside the 95% interval (fraction)
+14:    Out-of-sample experiments: paired differences in CRPS between models, points
     values_compared abs_diff_max rel_diff_pct_max
               <int>        <num>            <num>
- 1:              60     0.000356           0.5980
- 2:             252     0.000375           0.0361
- 3:             117     0.001260           0.1100
- 4:              69     0.033800           4.3500
- 5:             238     0.020000           1.2300
- 6:             476     0.042200           2.8700
- 7:             238     0.167000           1.1600
- 8:            2856     0.205000           6.6800
- 9:            5712     0.338000          10.5000
-10:             639     0.010600           1.1000
-11:              18     0.027200           2.5600
-12:              18     0.007010           0.7370
-13:             186     0.058600         179.0000
-22:01:50 | Values compared: 883; came out differently: 221; not compared because they come from experiments that were not run again: 0 
-22:01:50 | Tables rewritten in the copy: 87; byte-identical to this folder's: 15 
-22:01:50 | Fitting model M1 four times 
+ 1:              60     0.000475           0.6730
+ 2:             252     0.000491           0.0483
+ 3:             135     0.000380           0.0327
+ 4:              39     0.000442           0.0454
+ 5:              69     0.071200           9.1900
+ 6:             238     0.015100           1.0700
+ 7:             476     0.025600           2.6900
+ 8:             238     0.136000           0.8220
+ 9:            2856     0.402000           5.2700
+10:            5712     0.534000          10.2000
+11:             639     0.015200           1.7400
+12:              18     0.023500           2.1000
+13:              18     0.011200           1.1800
+14:             186     0.064300         170.0000
+13:17:39 | Values compared: 545; came out differently: 31. From the out-of-sample experiments: 373 values, came out differently: 197 
+13:17:39 | Tables rewritten in the copy: 91; byte-identical to this folder's: 18 
+13:17:39 | Fitting model M1 four times 
                        comparison threads coefficients_max_rel_diff_pct
                            <char>  <char>                         <num>
-1: pipeline threads, fitted twice     6:1                        0.1330
-2:       one thread, fitted twice     1:1                        0.0737
+1: pipeline threads, fitted twice     6:1                         0.237
+2:       one thread, fitted twice     1:1                         0.279
    variance_parameters_max_rel_diff_pct same_posterior_draws
                                   <num>               <lgcl>
-1:                               0.1010                FALSE
-2:                               0.0493                FALSE
-22:03:09 | Wrote rerun_differences.csv, rerun_changed_values.csv, rerun_repeat_fit.csv and rerun_summary.csv in outputs/tables 
-22:03:09 | Done in 44 minutes. 
+1:                                0.286                FALSE
+2:                                0.743                FALSE
+13:18:51 | Wrote rerun_differences.csv, rerun_changed_values.csv, rerun_repeat_fit.csv and rerun_summary.csv in outputs/tables 
+13:18:51 | Done in 32 minutes. 

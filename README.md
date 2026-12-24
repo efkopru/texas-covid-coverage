@@ -53,14 +53,14 @@ The posterior draws (`outputs/models/samples_*.rds`, 340 MB) are attached to the
 
 ## How exactly results repeat
 
-- The model fits do not repeat exactly. When step 18 fitted every model again on 24 November 2026 (R-INLA
-  26.08.07), hazard ratios changed by at most 0.0013, county relative uptake by at most 1.2% (its interval bounds
-  by at most 2.9%), and 29 of the 510 other values that the scripts take from the models and the records came out
-  differently, each by at most 5 units in its last printed digit. The five fits added to step 9 in December 2026 are
-  not part of that comparison.
-- In that run, comparisons between models gave the same verdict in 124 of 126 cases in out-of-sample experiments
-  A, B and C, but in only 12 of 20 in experiment D, the forecast of the next interval, from which no ranking of the
-  models should be read.
+- The model fits do not repeat exactly. When step 18 fitted every model again on 24 December 2026 (R-INLA
+  26.08.07), hazard ratios changed by at most 0.0005, county relative uptake by at most 1.1% (its interval bounds
+  by at most 2.7%), and 31 of the 545 values that the scripts take from the models and the records came out
+  differently, each by at most 8 units in its last printed digit. An earlier rerun, on 24 November 2026, gave
+  differences of similar size (hazard ratios by at most 0.0013).
+- Comparisons between models gave the same verdict in 120 of 126 cases in out-of-sample experiments A, B and C
+  (124 in November) and in 16 of 20 in experiment D, the forecast of the next interval (12 in November). No ranking
+  of the models should be read from experiment D.
 - The published numbers are those of one run and are the reference. Anyone who fits the models again should expect
   differences of this size, and a different R-INLA version can be expected to differ at least as much.
 

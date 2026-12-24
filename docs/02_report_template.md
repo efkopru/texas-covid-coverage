@@ -311,13 +311,14 @@ The two intervals after the Delta-wave peak and the interval of the Omicron wave
 30 days too high. The models carry the last level forward, and nothing in them anticipates the end of a surge. The
 case-rate predictor does not help here: it describes differences between counties at the same time, and during the
 Omicron wave uptake halved while reported cases rose to their highest level. With only nine forecasts the
-differences between models are imprecise, and they do not repeat when the experiment is run again (next
+differences between models are imprecise, and several of them change when the experiment is run again (next
 paragraph). M4 has the lowest CRPS, but its margin over M1 has an interval that includes zero
 ({{v:d_crps_D_M1_M4}}), and no ranking of the models should be read from this experiment. The
 models still place counties correctly relative to one another: the correlation between predicted and recorded
 county positions in the next interval is {{v:cor_D_M4}} for M4 and {{v:cor_D_M0}} for M0.
 
 {{v:rr_note_validation}}
+An earlier rerun, on 24 November 2026, gave the same verdict in 124 of the 126 and in 12 of the 20.
 
 **Which model is used for what.** No model is best at everything.
 
@@ -615,13 +616,13 @@ share, {{v:sens_inc}} for income and {{v:sens_case}} for recent cases.
   at most {{v:rr_hr_max}}, county relative
   uptake by at most {{v:rr_rel_max}}% (its interval bounds by at most {{v:rr_rel_ci_max}}%) and modelled uptake in a
   county and interval by at most {{v:rr_upt_max}} points per 30 days. Of the {{v:rr_n_values}} values that the scripts
-  fill into this report and the extension from the fitted models and the records, {{v:rr_n_changed}} came out
+  take from the fitted models and the records for this report and the extension, {{v:rr_n_changed}} came out
   differently, each by at most {{v:rr_units_max}} units in its last printed digit; they are listed in
-  [rerun_changed_values.csv](../outputs/tables/rerun_changed_values.csv). {{v:rr_note_report}} The
-  numbers printed here are those of one
-  run, and the last digit of a modelled number should be read with that in mind. Recorded coverage and everything
-  computed from it repeat exactly. The comparison is made by [R/18_rerun_check.R](../R/18_rerun_check.R). Variants S13
-  and S14 and the fits by age band were added in December 2026 and are not part of that comparison.
+  [rerun_changed_values.csv](../outputs/tables/rerun_changed_values.csv). The largest change is in the interval for the
+  spatially structured share of the county effect in {{v:final}}: {{v:phi_final}} here, {{v:rr_phi_rerun}} in the
+  rerun. {{v:rr_note_report}} An earlier rerun, on 24 November 2026, gave differences of similar size (hazard ratios
+  by at most 0.0013). The numbers printed here are those of one run, and the last digit of a modelled number should be read with that in mind. Recorded coverage and everything
+  computed from it repeat exactly. The comparison is made by [R/18_rerun_check.R](../R/18_rerun_check.R).
 - **Approximate inference.** R-INLA approximates the posterior. A second approximation strategy gave the same
   estimates (variant S12), but no simulation-based (MCMC) fit was run to confirm them.
 

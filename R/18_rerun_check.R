@@ -1,6 +1,6 @@
 # 18_rerun_check.R -- how closely do the modelled results repeat when the models are fitted again?
 #
-#   Rscript --vanilla R/18_rerun_check.R              every model: steps 6, 7, 9 and 14, about 45 minutes
+#   Rscript --vanilla R/18_rerun_check.R              every model: steps 6, 7, 9 and 14, 30 to 45 minutes
 #   Rscript --vanilla R/18_rerun_check.R quick        without the out-of-sample experiments of step 7: about 10 minutes
 #   Rscript --vanilla R/18_rerun_check.R summary      recount rerun_summary.csv from the stored tables; fits nothing
 #   Rscript --vanilla R/18_rerun_check.R <folder> [quick]   compare with an existing second copy instead of making one
@@ -90,24 +90,28 @@ value_results <- function(allq, validation_refitted, crps_max, crps_rel_max, run
             verdict_n_d = if (validation_refitted) ver[experiment == "D", sum(comparisons)] else "not compared",
             verdict_changed_d = if (validation_refitted) ver[experiment == "D", sum(different_verdict)] else "not compared",
             d_D_M3_M4_rerun = if (validation_refitted) rerun_of("d_crps_D_M3_M4") else "not run again",
-            d_C1_M3_M4_rerun = if (validation_refitted) rerun_of("d_crps_C1_M3_M4") else "not run again")
+            d_C1_M3_M4_rerun = if (validation_refitted) rerun_of("d_crps_C1_M3_M4") else "not run again",
+            phi_rerun = rerun_of("phi_final"))
   # one sentence on the out-of-sample experiments for the limitations of the main report, one for the shorter texts,
   # and one for section 4.2 of the main report
   if (validation_refitted) {
-    E$note_report <- sprintf(paste("The out-of-sample experiments of section 4.2 were run again as well. Of the %d values quoted from them, %d came out",
+    same_abc <- E$verdict_n_abc - E$verdict_changed_abc; same_d <- E$verdict_n_d - E$verdict_changed_d
+    reversed <- dd[published != rerun & published != "includes zero" & rerun != "includes zero", .N]
+    others <- if (!dd[published != rerun, .N]) "" else if (reversed) sprintf(" Of the others, %d reversed.", reversed) else
+      " The others changed between a clear difference and an unclear one; none reversed."
+    E$note_report <- sprintf(paste("The out-of-sample experiments of section 4.2 were run again as well. Of the %d values taken from them, %d came out",
                                    "differently: the mean scores (CRPS) changed by at most %s points, or %s%%, and section 4.2 says which",
                                    "comparisons between models held."), nv, nrow(cv), crps_max, crps_rel_max)
-    E$note_short <- sprintf(paste("The prediction checks were run again as well: their mean scores changed by at most %s%%, but which model",
-                                  "forecast the next interval better did not repeat."), crps_rel_max)
+    E$note_short <- sprintf(paste("The prediction checks were run again as well: their mean scores changed by at most %s%%, and %d of %d",
+                                  "comparisons between models led to the same conclusion."),
+                            crps_rel_max, same_abc + same_d, E$verdict_n_abc + E$verdict_n_d)
     E$note_validation <- sprintf(paste("**How far these comparisons repeat.** All four experiments were run again on %s (section 7). The mean CRPS",
-                                       "of a model in an experiment changed by at most %s points, or %s%%. In experiments A, B and C, %d of the %d",
-                                       "differences between models in the table above gave the same verdict as before (interval below zero, above",
-                                       "zero, or including it). In experiment D only %d of %d did, so no ranking of the models should be read from",
-                                       "experiment D."),
-                                 run_date, crps_max, crps_rel_max, E$verdict_n_abc - E$verdict_changed_abc, E$verdict_n_abc,
-                                 E$verdict_n_d - E$verdict_changed_d, E$verdict_n_d)
+                                       "of a model in an experiment changed by at most %s points, or %s%%. Of the differences between models in",
+                                       "the table above, %d of %d in experiments A, B and C and %d of %d in experiment D gave the same verdict as",
+                                       "before (interval below zero, above zero, or including it).%s"),
+                                 run_date, crps_max, crps_rel_max, same_abc, E$verdict_n_abc, same_d, E$verdict_n_d, others)
   } else {
-    E$note_report <- sprintf("The out-of-sample experiments of section 4.2 were not run again, so the %d values quoted from them are not part of this comparison.", nv)
+    E$note_report <- sprintf("The out-of-sample experiments of section 4.2 were not run again, so the %d values taken from them are not part of this comparison.", nv)
     E$note_short <- "The prediction checks were not run again, so their scores were not compared."
     E$note_validation <- "**How far these comparisons repeat.** The experiments have not been run a second time, so this is not known (section 7)."
   }

@@ -112,7 +112,7 @@ example `R/09_sensitivity.R S13,S14,ages`: it fits only those and leaves the oth
 Timing on a 14-core desktop: steps 0-5 about 15 minutes (mostly downloads); step 6 about 20 minutes; step 7 one
 to two hours, dominated by model M3 (five to ten minutes per fit, which is why it is run only in experiments C
 and D); step 9 about 20 minutes; steps 13-15 about 10 minutes; steps 8 and 10-12 a few minutes together; step 18 took
-44 minutes in November 2026 (about 10 with `quick`, which leaves out the experiments of step 7). Set the environment
+44 minutes in November 2026 and 32 in December (about 10 with `quick`, which leaves out the experiments of step 7). Set the environment
 variable `TXCOV_THREADS` (for example `4:1`) to control the threads each R-INLA fit uses. A model can be named after
 the experiment, for example `Rscript --vanilla R/07_validate.R later M3`, and finished results are not recomputed. The
 `summary` step also writes `outputs/tables/validation_paired_differences.csv`: differences in scores between models on
@@ -129,15 +129,17 @@ apart from the build date. This was checked in a clean copy of the repository; s
 needs a file that is not in the repository. The model fits do not repeat exactly. R-INLA does not return exactly
 the same fit twice on the same computer, with several threads or with one, and the 1,000 posterior draws then come
 out as a different sample although their seed is fixed. Step 18 measures this: it fits every model again in a temporary copy, including the out-of-sample
-experiments of step 7, and compares the tables. In its run of 24 November 2026 (R-INLA 26.08.07),
-hazard ratios changed by at most 0.0013, county relative uptake by at most 1.2% (its interval bounds by at
-most 2.9%), and 29 of the 510 other values that the scripts take from the models and the records came
-out differently, each by at most 5 units in its last printed digit.
-Of the 373 values quoted from the out-of-sample experiments, 192 came out differently. Their mean
-scores changed by at most 0.027 points (2.6%). The comparisons between models gave the same verdict in
-124 of 126 cases in experiments A, B and C, but in only 12 of 20 in experiment D, the forecast of the
+experiments of step 7, and compares the tables. In its run of 24 December 2026 (R-INLA 26.08.07),
+hazard ratios changed by at most 0.0005, county relative uptake by at most 1.1% (its interval bounds by at
+most 2.7%), and 31 of the 545 values that the scripts take from the models and the records came
+out differently, each by at most 8 units in its last printed digit.
+Of the 373 values taken from the out-of-sample experiments, 197 came out differently. Their mean
+scores changed by at most 0.024 points (2.1%). The comparisons between models gave the same verdict in
+120 of 126 cases in experiments A, B and C and in 16 of 20 in experiment D, the forecast of the
 next interval, from which no ranking of the models should be read.
-Variants S13 and S14 and the fits by age band of step 9 were added in December 2026 and are not part of that comparison.
+An earlier run, on 24 November 2026, before variants S13 and S14 and the fits by age band were added to step 9, gave
+differences of similar size: hazard ratios by at most 0.0013, county relative uptake by at most 1.2% (its interval
+bounds by at most 2.9%), 29 of 510 values by at most 5 units, and the same verdict in 124 of 126 and 12 of 20 comparisons.
 The details are in `outputs/tables/rerun_differences.csv`, `rerun_changed_values.csv`, `rerun_validation_verdicts.csv` and
 `rerun_repeat_fit.csv`.
 The published numbers are those of one run and are the reference. Anyone who fits the models again, here or from a
