@@ -3,7 +3,27 @@
 County-level analysis of first-dose COVID-19 vaccination among Texas residents aged 16 and over,
 24 May 2021 to 9 May 2023, built from archived Texas DSHS records.
 
-Start here:
+**[Open the interactive map](https://efkopru.github.io/texas-covid-coverage/)** to follow any county through time.
+
+[![Three maps of Texas counties shaded by the share of residents aged 16 and over with a first dose on record, on 24 May 2021, 25 February 2022 and 9 May 2023. Coverage rises in every county. Sixteen counties, most of them along the Mexican border, are grey because their records exceed their population.](outputs/figures/fig02_recorded_coverage_maps.png)](https://efkopru.github.io/texas-covid-coverage/)
+
+## Main findings
+
+- **Coverage rose, and the gaps between counties widened.** Statewide, 52.5% of residents aged 16 and over had a first
+  dose on record on 24 May 2021 and 82.3% on 9 May 2023. The distance between the 90th- and 10th-percentile county grew
+  from 21.7 to 26.2 percentage points.
+- **Most of that gap opened in the first three months of the rollout.** By the end of February 2021 it had reached about
+  two thirds of its final size, on reconstructed figures.
+- **Counties differed about threefold in uptake.** Rates were lowest in the Panhandle, the Rolling Plains and deep East
+  Texas, and highest in the large metropolitan counties and South Texas.
+- **Counties with more older adults fell behind once all adults were eligible.** This holds within each age band, and
+  part of it goes with being thinly populated.
+- **Counties with more recent cases had higher uptake.** The link with household income is weak.
+
+These are associations between counties. They do not describe individuals, and they do not show why uptake differed.
+Percentages divide by the population of July 2021; over that of May 2023, the 82.3% is 79.1%.
+
+## Start here
 
 1. [docs/00_summary.md](docs/00_summary.md): the summary report. Main findings, key numbers, how far the results
    can be trusted, and limitations, in a few pages (PDF copy: [docs/00_summary.pdf](docs/00_summary.pdf)).
