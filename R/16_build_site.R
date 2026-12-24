@@ -19,6 +19,14 @@ suppressMessages({library(sf); library(jsonlite)})
 options(scipen = 999)
 dir.create("site/src", recursive = TRUE, showWarnings = FALSE)
 r1 <- function(x, d = 1) ifelse(is.na(x), NA, round(x, d))
+# For numbers that the page draws more finely than it prints them. The page rounds again when it prints, to `shown`
+# decimals (one value, or several if it prints the number in more than one place). It is sent two more, and all of them
+# where rounding twice could print another number than the reports, which round once: 0.84506 -> 0.845 -> 0.84, not 0.85.
+r2 <- function(x, shown) {
+  y <- round(x, max(shown) + 2)
+  for (s in shown) { half <- which(abs(y * 10^s - floor(y * 10^s) - 0.5) < 1e-6); y[half] <- round(x[half], 12) }
+  y
+}
 rdf <- function(f, ...) fread(file.path(DIR_DERIVED, f), ...)
 
 # ---------------------------------------------------------------------------
@@ -67,7 +75,7 @@ upm <- rbind(me[, .(fips, k, rec = fifelse(usable, reconstructed_uptake30_pct, N
                     med = modelled_uptake30_pct, lo = modelled_lo, hi = modelled_hi)])
 setorder(upm, fips, k)
 stopifnot(upm[, .N, by = fips][, all(N == n_iv)])
-wide <- function(v, d = 3) { w <- dcast(upm, fips ~ k, value.var = v); m <- as.matrix(w[, -1]); rownames(m) <- w$fips; round(m, d) }
+wide <- function(v) { w <- dcast(upm, fips ~ k, value.var = v); m <- as.matrix(w[, -1]); rownames(m) <- w$fips; r2(m, 1) }
 U <- list(rec = wide("rec"), med = wide("med"), lo = wide("lo"), hi = wide("hi"))
 
 cty <- merge(ct[, .(fips, county, pop16, excl_county, pct65 = pct65_of_16plus, income = med_hh_income, cov_baseline, cov_end, change_pp,
@@ -120,13 +128,13 @@ data <- list(
   gap238 = g4[, .(through = fmt(as.Date(data_through)), p10 = r1(p10), med = r1(median), p90 = r1(p90), gap = r1(gap_p90_p10), sd = r1(sd))],
   intervals = iv[, .(label, from = format(as.Date(data_from)), to = format(as.Date(data_to)), days, early)],
   counties = counties,
-  spread = sp[, .(p10 = r1(p10), med = r1(median), p90 = r1(p90))],
+  spread = sp[, .(p10 = r1(p10), med = r1(median), p90 = r1(p90), gap = r1(gap_p90_p10))],
   state = r1(st_all$cov),
-  uptake = upi[, .(pooled = r1(uptake30_pooled_pct, 3), med = r1(modelled_median_county_pct, 3), p10 = r1(modelled_p10_county_pct, 3),
-                   p90 = r1(modelled_p90_county_pct, 3))],
-  assoc = pa[, .(variant, period, period_label, predictor, hr = r1(hazard_ratio, 4), lo = r1(lo, 4), hi = r1(hi, 4))],
-  valid = va[, .(experiment, model, crps = r1(mean_crps_pp, 3), cover = r1(100 * coverage95, 1))],
-  unassigned = un[, .(d = as_of, pct = r1(pct, 2))])
+  uptake = upi[, .(pooled = r2(uptake30_pooled_pct, 1), med = r2(modelled_median_county_pct, 1), p10 = r2(modelled_p10_county_pct, 1),
+                   p90 = r2(modelled_p90_county_pct, 1))],
+  assoc = pa[, .(variant, period, period_label, predictor, hr = r2(hazard_ratio, 2), lo = r2(lo, 2), hi = r2(hi, 2))],
+  valid = va[, .(experiment, model, crps = r2(mean_crps_pp, 2:3), cover = r1(100 * coverage95, 1))],
+  unassigned = un[, .(d = as_of, pct = r2(pct, 1))])
 js <- as.character(toJSON(data, auto_unbox = TRUE, na = "null", digits = NA, dataframe = "rows"))
 js <- gsub("</", "<\\/", js, fixed = TRUE)          # keeps the data from closing its own script block
 msg("Data block: %.0f KB", nchar(js) / 1024)
