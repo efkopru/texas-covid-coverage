@@ -2,7 +2,7 @@
 #
 # Packages that are missing are installed into a project-local library (r-lib/)
 # so the user's global R library is left alone. Run from the project root:
-#   Rscript --vanilla R/00_setup.R
+#   Rscript --vanilla R/00_setup.R            ("record" as an argument: see the end)
 #
 # R-INLA is not on CRAN; it comes from the R-INLA project's own repository.
 
@@ -45,6 +45,26 @@ same <- normalizePath(v$LibPath, winslash = "/", mustWork = FALSE) == normalizeP
 v$Library <- ifelse(same, "project library (r-lib)", "library outside the project")
 v$LibPath <- NULL
 dir.create("outputs", showWarnings = FALSE)
-write.csv(v, "outputs/r_package_versions.csv", row.names = FALSE)
 print(v, quote = FALSE, row.names = FALSE)
-cat("\n", R.version.string, "\n")
+cat("\n", R.version.string, "\n\n")
+
+# outputs/r_package_versions.csv records the versions behind the published results. It is compared with what
+# is installed here, not replaced. After fitting the models again and publishing the new results, "record"
+# as the argument writes the versions now installed.
+record <- "outputs/r_package_versions.csv"
+if (!file.exists(record) || "record" %in% commandArgs(trailingOnly = TRUE)) {
+  write.csv(v, record, row.names = FALSE)
+  cat("Recorded these versions in ", record, "\n", sep = "")
+} else {
+  published <- read.csv(record, colClasses = "character")
+  m <- merge(published[, c("Package", "Version")], v[, c("Package", "Version")], by = "Package", all = TRUE,
+             suffixes = c(".published", ".installed"))
+  differs <- m[is.na(m$Version.published) | is.na(m$Version.installed) | m$Version.published != m$Version.installed, ]
+  if (!nrow(differs)) {
+    cat("The same versions as those behind the published results (", record, ").\n", sep = "")
+  } else {
+    cat("Versions that differ from those behind the published results (", record, "):\n", sep = "")
+    print(differs, quote = FALSE, row.names = FALSE)
+    cat("Results may differ slightly more than DETAILS.md states for a repeat with the same versions.\n")
+  }
+}

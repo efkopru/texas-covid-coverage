@@ -70,7 +70,7 @@ copy of the DSHS sheet, which matches the original workbooks wherever both survi
 
 **Sources.** The original DSHS workbooks survive in the Internet Archive for only 14 dates
 before the baseline. A third-party archive saved the "By County" sheet as a CSV file on almost every day from
-29 Dec 2020 ([inventory](01_source_inventory.md), source A2). On all 21 dates in 2020-2021 for which both
+29 Dec 2020 ([inventory](01_source_inventory.md), source B). On all 21 dates in 2020-2021 for which both
 exist the two are identical in every county. The five editions used as boundaries below are all from the daily copies. As elsewhere, an edition
 dated D holds records through D - 1.
 

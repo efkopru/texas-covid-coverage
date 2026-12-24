@@ -103,19 +103,21 @@ Rscript --vanilla R/18_rerun_check.R           # optional: fits every model agai
 ```
 
 Steps 13-15 and 17 are numbered after the main pipeline because they were added to it; run them before steps 11
-and 12 so that the HTML copies and the audit cover them. Each document in `docs/` is filled from a template beside
-it (`*_template.md`), so edit the template, not the filled document. The variants of step 14 can be run side by side
-(`R/14_early_models.R H`, `... A,N`, `... HU,HE`, then `... tables`).
+and 12 so that the HTML copies and the audit cover them. The summary, the main report and the extension in `docs/`
+are filled from templates beside them (`*_template.md`), so edit the template, not the filled document. The source
+inventory (`docs/01_source_inventory.md`) has no template and is edited directly. The variants of step 14 can be run
+side by side (`R/14_early_models.R H`, `... A,N`, `... HU,HE`, then `... tables`). Step 9 also takes a list, for
+example `R/09_sensitivity.R S13,S14,ages`: it fits only those and leaves the other rows of its tables as they were.
 
 Timing on a 14-core desktop: steps 0-5 about 15 minutes (mostly downloads); step 6 about 20 minutes; step 7 one
 to two hours, dominated by model M3 (five to ten minutes per fit, which is why it is run only in experiments C
-and D); step 9 about 15 minutes; steps 13-15 about 10 minutes; steps 8 and 10-12 a few minutes together; step 18 about 44 minutes
-(about 10 with `quick`, which leaves out the experiments of step 7). Set the environment variable
-`TXCOV_THREADS` (for example `4:1`) to control the threads each R-INLA fit uses. A model can be named after the
-experiment, for example `Rscript --vanilla R/07_validate.R later M3`, and finished results are not recomputed.
-The `summary` step also writes `outputs/tables/validation_paired_differences.csv`: differences in scores between
-models on the same county-intervals, with bootstrap intervals. Do not edit a script while a run of it is in
-progress: R reads the file as it goes.
+and D); step 9 about 20 minutes; steps 13-15 about 10 minutes; steps 8 and 10-12 a few minutes together; step 18 took
+44 minutes in November 2026 (about 10 with `quick`, which leaves out the experiments of step 7). Set the environment
+variable `TXCOV_THREADS` (for example `4:1`) to control the threads each R-INLA fit uses. A model can be named after
+the experiment, for example `Rscript --vanilla R/07_validate.R later M3`, and finished results are not recomputed. The
+`summary` step also writes `outputs/tables/validation_paired_differences.csv`: differences in scores between models on
+the same county-intervals, with bootstrap intervals. Do not edit a script while a run of it is in progress: R reads
+the file as it goes.
 
 Step 1 depends on third-party hosts staying available: the Internet Archive for the DSHS workbooks and GitHub for
 the daily copies. If a file has changed or vanished, `verify_manifest()` in `R/_common.R` compares what is on disk
@@ -135,11 +137,13 @@ Of the 373 values quoted from the out-of-sample experiments, 192 came out differ
 scores changed by at most 0.027 points (2.6%). The comparisons between models gave the same verdict in
 124 of 126 cases in experiments A, B and C, but in only 12 of 20 in experiment D, the forecast of the
 next interval, from which no ranking of the models should be read.
+Variants S13 and S14 and the fits by age band of step 9 were added in December 2026 and are not part of that comparison.
 The details are in `outputs/tables/rerun_differences.csv`, `rerun_changed_values.csv`, `rerun_validation_verdicts.csv` and
 `rerun_repeat_fit.csv`.
 The published numbers are those of one run and are the reference. Anyone who fits the models again, here or from a
 GitHub copy, should expect differences of this size, and a different R-INLA version can be expected to differ at
-least as much. Package versions are recorded in `outputs/r_package_versions.csv`.
+least as much. Package versions are recorded in `outputs/r_package_versions.csv`; step 0 lists every installed version
+that differs from that record.
 
 ## Tracing a number back to its source
 
