@@ -131,7 +131,7 @@ Public Health reproduces the final workbook's Harris County count exactly (3,588
 <td>Denominator</td>
 <td>Census estimates</td>
 <td><strong>Census Bureau Vintage 2025 estimate of residents aged 16+ on 1 July 2021</strong>, held fixed</td>
-<td>Matches the age group, is based on the 2020 Census, and sits in the middle of the rollout. DSHS and CDC used 2019 estimates (2.7% lower statewide).</td>
+<td>Matches the age group, is based on the 2020 Census, and sits in the middle of the rollout. DSHS and CDC used 2019 estimates (2.7% lower statewide). Section 6 of <a href="02_report.html">02_report.md</a> also gives coverage over the population of each date.</td>
 </tr>
 <tr>
 <td>Role of the CDC file</td>
@@ -482,7 +482,7 @@ counties, not an exhaustive search of all local health departments.</p>
 </tr>
 <tr>
 <td>Variables used</td>
-<td><code>STATE</code>, <code>COUNTY</code>, <code>YEAR</code>, <code>AGE</code> (0-85+), <code>TOT_POP</code>; summed to residents aged 16+, 65+ and all ages on 1 July 2021</td>
+<td><code>STATE</code>, <code>COUNTY</code>, <code>YEAR</code>, <code>AGE</code> (0-85+), <code>TOT_POP</code>; summed to residents aged 16+, 65+ and all ages on 1 July 2021. For checks in the report also residents aged 50+ on that date, and aged 16+ on 1 July 2020, 2022 and 2023</td>
 </tr>
 <tr>
 <td>Limitations</td>
@@ -563,7 +563,7 @@ counties, not an exhaustive search of all local health departments.</p>
 </tr>
 <tr>
 <td>Use</td>
-<td>254 Texas county polygons; neighbours for the spatial model</td>
+<td>254 Texas county polygons; neighbours for the spatial model; land area (<code>ALAND</code>) for the population density used in one sensitivity check</td>
 </tr>
 <tr>
 <td>Check</td>
@@ -693,7 +693,9 @@ acceptance, which would need survey data.</p>
 </tbody>
 </table></div>
 <p>All three are standardised to mean 0 and standard deviation 1 across counties (or county-intervals); the constants
-are in <a href="../data/derived/covariate_scaling.csv">data/derived/covariate_scaling.csv</a>.</p>
+are in <a href="../data/derived/covariate_scaling.csv">data/derived/covariate_scaling.csv</a>. Population density (residents per
+square kilometre of land on 1 July 2021, natural log, standardised; sources E and H) is a fourth predictor in one
+sensitivity variant only (<a href="../outputs/tables/population_density_county.csv">population_density_county.csv</a>).</p>
 
 </main></body></html>
 

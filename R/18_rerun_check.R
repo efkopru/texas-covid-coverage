@@ -126,6 +126,10 @@ if (mode == "summary") {
   S <- as.list(setNames(s0$value, s0$name))
   # the values as printed in the rerun: the stored list of changed values, and the published value for the rest
   allq <- quoted(".")[!is_run_time(name)]
+  # values added to the documents since that run were not compared, and a recount cannot tell which they are
+  compared <- as.integer(S$n_values) + as.integer(S$n_validation)
+  if (nrow(allq) != compared) stop(sprintf("The documents now quote %d values, but the stored run compared %d. Run this script without arguments instead.",
+                                           nrow(allq), compared))
   setnames(allq, "value", "value_published")
   ch <- fread(file.path(DIR_TAB, "rerun_changed_values.csv"), colClasses = "character")
   allq[, value_rerun := value_published]
@@ -252,6 +256,7 @@ dif <- rbind(
   size("Fixed-effect coefficients, all models (log scale)", "outputs/models/fixed_effects.csv", c("mean", "q025", "q975")),
   size("Hazard ratios by period, all variants", "outputs/tables/early_period_associations.csv", c("hazard_ratio", "lo", "hi")),
   size("Hazard ratios, sensitivity variants", "outputs/tables/sensitivity.csv", hr9),
+  size("Hazard ratios, population density and age bands", "outputs/tables/age_association_checks.csv", c("hazard_ratio", "lo", "hi")),
   size("Variance and correlation parameters, all models", "outputs/models/hyperparameters.csv", c("mean", "q025", "q975")),
   size("County relative uptake", "outputs/tables/county_results.csv", "rel_uptake"),
   size("County relative uptake, interval bounds", "outputs/tables/county_results.csv", c("rel_uptake_lo", "rel_uptake_hi")),
@@ -319,7 +324,8 @@ S <- list(
   date           = run_date,
   inla_version   = as.character(utils::packageDescription("INLA")$Version),
   threads        = pipeline_threads,
-  hr_max        = formatC(max(g("Hazard ratios by period, all variants", "abs_diff_max"), g("Hazard ratios, sensitivity variants", "abs_diff_max")), format = "f", digits = 4),
+  hr_max        = formatC(max(g("Hazard ratios by period, all variants", "abs_diff_max"), g("Hazard ratios, sensitivity variants", "abs_diff_max"),
+                              g("Hazard ratios, population density and age bands", "abs_diff_max")), format = "f", digits = 4),
   rel_max        = formatC(g("County relative uptake", "rel_diff_pct_max"), format = "f", digits = 1),
   rel_ci_max     = formatC(g("County relative uptake, interval bounds", "rel_diff_pct_max"), format = "f", digits = 1),
   upt_max        = formatC(g("Modelled uptake per county and interval, % per 30 days", "abs_diff_max"), format = "f", digits = 2),

@@ -50,7 +50,7 @@ on 21 November 2026.
 | Study period, recorded coverage | not fixed | **baseline 24 May 2021, then every edition to 9 May 2023**; the rollout before the baseline enters as coverage reached by 24 May 2021 | See finding 3. |
 | First five months, by county | not fixed | **kept out of the main analysis; reconstructed separately** in six intervals from 14 Dec 2020 to 24 May 2021 ([03_early_rollout.md](03_early_rollout.md)) | The reconstruction needs an assumption about the recipients who had no county (finding 3). Its results are reported apart so that the main results do not rest on it. |
 | Counties | 254 | **238 in the models**; all 254 in maps, the other 16 flagged | See finding 5. |
-| Denominator | Census estimates | **Census Bureau Vintage 2025 estimate of residents aged 16+ on 1 July 2021**, held fixed | Matches the age group, is based on the 2020 Census, and sits in the middle of the rollout. DSHS and CDC used 2019 estimates (2.7% lower statewide). |
+| Denominator | Census estimates | **Census Bureau Vintage 2025 estimate of residents aged 16+ on 1 July 2021**, held fixed | Matches the age group, is based on the 2020 Census, and sits in the middle of the rollout. DSHS and CDC used 2019 estimates (2.7% lower statewide). Section 6 of [02_report.md](02_report.md) also gives coverage over the population of each date. |
 | Role of the CDC file | primary candidate | **cross-check only** | Findings 1 and 4. |
 
 Interval grid (an edition dated *D* holds records through 11:59 pm on *D* - 1):
@@ -166,7 +166,7 @@ counties, not an exhaustive search of all local health departments.
 |---|---|
 | Files | `cc-est2025-syasex-48.csv` (single year of age), `cc-est2025-agesex-48.csv`, layouts `CC-EST2025-SYASEX.pdf`, `CC-EST2025-AGESEX.pdf`, from <https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/asrh/> (released June 2026) |
 | Geography, dates | County; `YEAR` 1 = 1 April 2020 base, 2-7 = 1 July 2020 to 2025 |
-| Variables used | `STATE`, `COUNTY`, `YEAR`, `AGE` (0-85+), `TOT_POP`; summed to residents aged 16+, 65+ and all ages on 1 July 2021 |
+| Variables used | `STATE`, `COUNTY`, `YEAR`, `AGE` (0-85+), `TOT_POP`; summed to residents aged 16+, 65+ and all ages on 1 July 2021. For checks in the report also residents aged 50+ on that date, and aged 16+ on 1 July 2020, 2022 and 2023 |
 | Limitations | Estimates, not counts. Texas 16+ on 1 July 2021 = 23,054,310, against 22,421,178 in the 2019 estimates DSHS used. Residents are counted where they usually live; people who are in a county temporarily are not in its estimate. |
 
 ### F. American Community Survey 2019-2023 five-year estimates (median household income)
@@ -193,7 +193,7 @@ counties, not an exhaustive search of all local health departments.
 | | |
 |---|---|
 | Files | `cb_2021_us_county_500k.zip` (<https://www2.census.gov/geo/tiger/GENZ2021/shp/>), `county_adjacency2023.txt` (<https://www2.census.gov/geo/docs/reference/county_adjacency/>) |
-| Use | 254 Texas county polygons; neighbours for the spatial model |
+| Use | 254 Texas county polygons; neighbours for the spatial model; land area (`ALAND`) for the population density used in one sensitivity check |
 | Check | Shared-boundary neighbours computed from the polygons equal the Census adjacency file exactly: 724 neighbouring pairs, 1 to 9 neighbours per county, one connected map ([verify_10](../outputs/tables/verify_10_adjacency.csv)). |
 
 ### I. Texas DSHS news releases on vaccine eligibility (timeline only)
@@ -293,4 +293,6 @@ acceptance, which would need survey data.
 | Recent disease burden | Confirmed plus probable cases reported in the 30 days before the interval starts, per 100,000 residents, log(rate + 10) | G |
 
 All three are standardised to mean 0 and standard deviation 1 across counties (or county-intervals); the constants
-are in [data/derived/covariate_scaling.csv](../data/derived/covariate_scaling.csv).
+are in [data/derived/covariate_scaling.csv](../data/derived/covariate_scaling.csv). Population density (residents per
+square kilometre of land on 1 July 2021, natural log, standardised; sources E and H) is a fourth predictor in one
+sensitivity variant only ([population_density_county.csv](../outputs/tables/population_density_county.csv)).

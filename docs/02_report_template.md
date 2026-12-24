@@ -21,7 +21,9 @@ report rests on that assumption.
 **Recorded coverage.**
 
 - Statewide, recorded 16+ first-dose coverage rose from 52.5% on 24 May 2021 to 82.3% on 9 May 2023. In the 238
-  counties whose records can be read as resident coverage it rose from 50.9% to 77.2%.
+  counties whose records can be read as resident coverage it rose from 50.9% to 77.2%. These percentages divide by the
+  population of 1 July 2021. Over the population of 9 May 2023 the end figures are {{v:pd_state_end}}% and
+  {{v:pd_kept_end}}%, and the gaps between counties are nearly the same (section 6).
 - The median county went from 41.3% to 61.9%, a gain of 20.6 percentage points.
 - **The gaps between counties widened.** The distance between the 90th- and 10th-percentile county grew from 21.7 to
   26.2 points, and the standard deviation across counties from 8.4 to 10.8 points. Counties that were ahead in May
@@ -43,7 +45,9 @@ report rests on that assumption.
   higher uptake among their remaining unvaccinated adults afterwards ({{v:base_hr10_pt}} times higher per 10 points
   of starting coverage, 95% confidence interval {{v:base_hr10_ols}}), which is why the gaps widened.
 - Counties with a larger share of older adults had lower later uptake (hazard ratio {{v:hr_age}} per
-  {{v:sd_age_pts}} points of the 65+ share). Counties with more reported cases in the previous 30 days had higher
+  {{v:sd_age_pts}} points of the 65+ share). The same holds for residents aged 16-49, 50-64 and 65+ taken separately.
+  With population density in the model the ratio is {{v:s_S14_age}}, so part of the association goes with being
+  thinly populated (section 4.5). Counties with more reported cases in the previous 30 days had higher
   uptake ({{v:hr_case}} per {{v:sd_case_fold}}-fold higher case rate). Household income was positively associated
   with coverage reached by May 2021 (odds ratio {{v:or_inc}} per {{v:sd_inc_pct}} higher income); its association
   with later uptake is {{v:hr_inc}}, an interval that includes no association.
@@ -449,6 +453,21 @@ The choice of model changes the coefficients little (hazard ratio per standard d
 
 {{TABLE:Hazard ratios per standard deviation, all uptake models}}
 
+**Two checks on the association with age composition.**
+
+{{TABLE:Age association with population density added, and by age band}}
+
+- *Is it about who was left to vaccinate?* No. By 24 May 2021, {{v:ac_base_65up}} of residents aged 65+ in the
+  {{v:n_kept}} counties together had a first dose on record, against {{v:ac_base_1649}} of those aged 16-49, so older
+  counties might have looked slow only because of the ages of the adults who remained. Fitted to one age band at a
+  time, the model gives a ratio of {{v:ac_age_1649}} for residents aged 16-49, {{v:ac_age_5064}} for those aged 50-64
+  and {{v:ac_age_65up}} for those aged 65 and over.
+- *Is it about rural counties?* In part. Counties with more older adults tend to be thinly populated (the correlation
+  of the 65+ share with the log of residents per square kilometre is {{v:ac_dens_cor}}). With that density as a fourth
+  predictor the ratio for the 65+ share is {{v:s_S14_age}}: on the log scale, {{v:ac_dens_share}} of the association
+  goes with density. Density itself has a ratio of {{v:ac_dens}} per standard deviation (a {{v:ac_dens_fold}}-fold
+  difference), so more densely populated counties had higher uptake.
+
 These are associations between county characteristics and county outcomes. Older and lower-income counties in Texas
 are also more rural and differ in many unmeasured ways, so the coefficients should not be read as effects of age or
 income, and they do not describe individuals.
@@ -520,6 +539,26 @@ recorded coverage is 50%, by 12% at 75% and by 30% at 90%. Uptake rates for high
 are therefore the least reliable numbers in this report, and county-intervals starting at 95% or more were not
 modelled at all.
 
+**Recorded coverage over the population of each date.** This report divides by the population of 1 July 2021 at every
+date, so that a change in coverage is always a change in the count. The population did not stand still: on 9 May 2023
+Texas had {{v:pd_growth}} more residents aged 16+ than on 1 July 2021. The table sets the figures of this report beside
+coverage over the population of each date (the Census Bureau's estimates for 1 July of each year, with a straight line
+between them).
+
+{{TABLE:Recorded coverage over the population of July 2021 and of each date}}
+
+The level at the end of the study depends on this choice: {{v:pd_state_end}}% statewide instead of
+{{v:pd_state_end_fixed}}%. The comparison between counties hardly does. The gap between the 90th- and 10th-percentile
+county grew from {{v:pd_gap_base}} to {{v:pd_gap_end}} points, instead of to {{v:pd_gap_end_fixed}}, and the two sets of
+county figures for 9 May 2023 have a rank correlation of {{v:pd_rank}}. Single counties can move a long way. Coverage
+is more than 5 points lower in {{v:pd_n_fall5}} fast-growing counties, most of all in {{v:pd_falls}}; among counties
+with more than 500,000 adults, in {{v:pd_falls_big}}. It is higher where the population estimate fell, most of all in
+{{v:pd_rise}}, where it fell by {{v:pd_rise_pop}}. Neither basis is exact: the population of July 2021 leaves
+out people who arrived later, the later population counts arrivals who were vaccinated elsewhere as unvaccinated, and
+the count keeps people who have since died or moved away. Every county's figures on both bases are in
+[coverage_population_date_county.csv](../outputs/tables/coverage_population_date_county.csv). Variant S13 below refits
+the model with the population at the start of each interval.
+
 **Sensitivity of the main results to the choices made** (each row refits {{v:final}}; hazard ratios per standard
 deviation with 95% credible intervals):
 
@@ -529,12 +568,16 @@ Across the {{v:sens_n}} alternatives the hazard ratio per standard deviation ran
 share, {{v:sens_inc}} for income and {{v:sens_case}} for recent cases.
 
 - **Age composition.** The hazard ratio is below 1 in every variant. It is furthest from 1 with the 2019 denominators
-  that DSHS used (S3, {{v:s_S3_age}}).
+  that DSHS used (S3, {{v:s_S3_age}}) and closest to 1 with population density in the model (S14, {{v:s_S14_age}};
+  section 4.5).
 - **Recent cases.** Above 1 in every variant, and smallest when the last year is cut into finer intervals (S2,
   {{v:s_S2_case}}).
 - **Income.** The least stable of the three. It is {{v:s_S0_inc}} in the main analysis, {{v:s_S10_inc}} when the
   study ends in May 2022, {{v:s_S3_inc}} with the 2019 denominators and {{v:s_S9_inc}} when the kept counties that
   border flagged ones are also left out. The data do not settle whether income is associated with later uptake.
+- **Population at each date.** With the population at the start of each interval instead of that of July 2021 (S13) the
+  ratio for income is {{v:s_S13_inc}}. Those for age composition ({{v:s_S13_age}}) and recent cases ({{v:s_S13_case}})
+  hardly move.
 - **Flagged counties.** Keeping them until their recorded coverage reaches 95% (S4) moves the income ratio to
   {{v:s_S4_inc}} and raises the standard deviation of the county effect, which is what counties that do not behave
   like the rest would do.
@@ -563,8 +606,9 @@ share, {{v:sens_inc}} for income and {{v:sens_case}} for recent cases.
 - **Reported cases** changed character on 1 January 2022 (final counts before, provisional daily reports after),
   omit home tests, and reflect testing as well as infection.
 - **Three predictors only.** Age composition and income are correlated with rurality, health-care access, political
-  preference and ethnic composition, none of which is in the model. The coefficients describe which counties had
-  higher uptake, not why.
+  preference and ethnic composition, none of which is in the main model. Adding population density weakens the
+  association with age composition (section 4.5); the others were not tested. The coefficients describe which counties
+  had higher uptake, not why.
 - **Refitting does not give identical numbers.** R-INLA does not return exactly the same fit twice on the same
   computer, and the 1,000 posterior draws then come out as a different sample even though their seed is fixed. When
   the models of sections 4 and 6 and of the extension were fitted again on {{v:rr_date}}, hazard ratios changed by
@@ -576,7 +620,8 @@ share, {{v:sens_inc}} for income and {{v:sens_case}} for recent cases.
   [rerun_changed_values.csv](../outputs/tables/rerun_changed_values.csv). {{v:rr_note_report}} The
   numbers printed here are those of one
   run, and the last digit of a modelled number should be read with that in mind. Recorded coverage and everything
-  computed from it repeat exactly. The comparison is made by [R/18_rerun_check.R](../R/18_rerun_check.R).
+  computed from it repeat exactly. The comparison is made by [R/18_rerun_check.R](../R/18_rerun_check.R). Variants S13
+  and S14 and the fits by age band were added in December 2026 and are not part of that comparison.
 - **Approximate inference.** R-INLA approximates the posterior. A second approximation strategy gave the same
   estimates (variant S12), but no simulation-based (MCMC) fit was run to confirm them.
 
@@ -597,5 +642,7 @@ by [R/08_outputs.R](../R/08_outputs.R).
 | Differences between models with bootstrap intervals | [validation_paired_differences.csv](../outputs/tables/validation_paired_differences.csv) |
 | County relative uptake under each of the five models | [relative_uptake_by_model.csv](../outputs/tables/relative_uptake_by_model.csv) |
 | Sensitivity analysis | [sensitivity.csv](../outputs/tables/sensitivity.csv) |
+| Age association with population density added, and by age band | [age_association_checks.csv](../outputs/tables/age_association_checks.csv), [population_density_county.csv](../outputs/tables/population_density_county.csv) |
+| Recorded coverage over the population of July 2021 and of each date | [coverage_population_date.csv](../outputs/tables/coverage_population_date.csv), [coverage_population_date_county.csv](../outputs/tables/coverage_population_date_county.csv) |
 | Analysis dataset | [panel.csv](../data/derived/panel.csv) |
 | Extension to December 2020 - May 2021 | [03_early_rollout.md](03_early_rollout.md) |

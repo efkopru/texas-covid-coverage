@@ -17,7 +17,8 @@ recorded. None measures willingness to be vaccinated.
    {{v:s_state_base}}% on 24 May 2021 to {{v:s_state_end}}% on 9 May 2023. Among the {{v:n_kept}} counties that
    could be modelled, the median county went from {{v:s_med_base}}% to {{v:s_med_end}}%, and the distance between
    the 90th- and 10th-percentile county grew from {{v:s_gap_base}} to {{v:s_gap_end}} percentage points. County
-   ranks barely moved over those two years (rank correlation {{v:s_rank}}).
+   ranks barely moved over those two years (rank correlation {{v:s_rank}}). Over the population of May 2023,
+   instead of July 2021, the statewide figure is {{v:pd_state_end}}% and the gap {{v:pd_gap_end}} points.
 2. **Most of that gap opened in the first three months of the rollout.** Across the {{v:x_n_stable}} counties with
    usable early records, the reconstructed gap was {{v:x_gap_b2}} points at the end of January 2021,
    {{v:x_gap_b3}} at the end of February and {{v:x_gap_b6}} on 24 May 2021. By the end of February it had already
@@ -40,7 +41,7 @@ recorded. None measures willingness to be vaccinated.
    (to 31 March 2021), counties with a larger share of adults aged 65+ had similar or slightly higher uptake: the
    hazard ratio per standard deviation of that share ({{v:sd_age_pts}} points) was {{v:x_hr_H_age_E1}}. In April
    and May 2021 it was {{v:x_hr_H_age_E2}}, and over the two years from 25 May 2021 it was {{v:hr_age}}
-   (Figure 3).
+   (Figure 3). It is much the same within each age band, and {{v:s_S14_age}} with population density in the model.
 6. **Recent cases went with higher uptake; income only weakly.** Counties with more reported cases in the previous
    30 days had higher uptake in every period: the hazard ratio per standard deviation (a {{v:sd_case_fold}}-fold
    difference in the case rate) was {{v:hr_case}} after May 2021, and {{v:x_hr_H_cases_E1}} and
@@ -69,9 +70,14 @@ three ways of handling the early records that had no county; they agree.*
 
 ## Key numbers
 
-Recorded first-dose coverage of residents aged 16 and over.
+Recorded first-dose coverage of residents aged 16 and over, divided by the population of 1 July 2021.
 
 {{TABLE:Key numbers}}
+
+The level at the end depends on the population used; the comparison between counties hardly does. Over the population
+of 9 May 2023, coverage on that date is {{v:pd_state_end}}% statewide and {{v:pd_med_end}}% in the median county, and
+the gap is {{v:pd_gap_end}} points. It is more than 5 points lower in {{v:pd_n_fall5}} fast-growing counties, such as
+{{v:pd_falls_big}}. Neither basis is exact: people who arrived may have been vaccinated elsewhere.
 
 ## What was analysed
 
@@ -112,9 +118,9 @@ the sources forced four changes.
   differs from its neighbours' with 95% posterior probability. A prediction from neighbours and predictors alone
   would miss a county's May 2023 coverage by {{v:ho_mae}} points on average.
 - **Other reasonable choices give the same directions.** Across {{v:sens_n}} alternative analyses (other interval
-  grids, denominators, sets of counties and definitions of the predictors, and a second approximation method) the
-  hazard ratio stays within {{v:sens_age}} for the 65+ share and {{v:sens_case}} for recent cases. For income it
-  ranges from {{v:sens_inc}}: the data do not settle whether income is associated with later uptake.
+  grids, denominators, sets of counties and predictors, and a second approximation method) the hazard ratio stays
+  within {{v:sens_age}} for the 65+ share and {{v:sens_case}} for recent cases. For income it ranges from
+  {{v:sens_inc}}: the data do not settle whether income is associated with later uptake.
 - **The first five months rest on an assumption.** On 15 April 2021 DSHS assigned about {{v:x_fix_assigned_round}}
   previously unassigned recipients to counties in a single edition. The reconstruction assumes each county was
   missing the same relative share of its recipients at earlier dates. A prediction that follows from this holds
@@ -136,11 +142,11 @@ the sources forced four changes.
 - **Counties with a prison, military base or university** may show lower recorded coverage for reasons other than
   uptake, because residents' doses can be recorded elsewhere.
 - **Three predictors only.** Age composition and income go together with rurality, access to health care,
-  political preference and ethnic composition, none of which is in the model.
+  political preference and ethnic composition. Only population density was tested (finding 5).
 - **Approximate inference.** R-INLA approximates the posterior. A second approximation gave the same estimates, but
   no simulation-based (MCMC) fit was run to confirm them.
-- **Refitting does not give identical numbers.** When the models were fitted again, no hazard ratio moved by more
-  than {{v:rr_hr_max}}, and {{v:rr_n_changed}} of the {{v:rr_n_values}} other model-based and recorded values changed, by at
+- **Refitting does not give identical numbers.** When the models were fitted again on {{v:rr_date}}, no hazard
+  ratio moved by more than {{v:rr_hr_max}}, and {{v:rr_n_changed}} of {{v:rr_n_values}} other values changed, by at
   most {{v:rr_units_max}} units in the last printed digit. {{v:rr_note_short}}
 
 ## Where to find everything

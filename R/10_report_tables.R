@@ -188,6 +188,31 @@ if (file.exists(file.path(DIR_TAB, "sensitivity.csv"))) {
                                        `Spatial share (phi)` = phi_spatial, `SD trajectory` = sd_trajectory, `SD county-interval` = sd_county_interval)],
                                  digits = list(Counties = 0, `County-intervals` = 0)))
 }
+# the two checks on the age association: population density added, and one age band at a time
+ac <- NULL
+if (exists("s") && file.exists(file.path(DIR_TAB, "age_association_checks.csv"))) {
+  ac <- rd("age_association_checks.csv")
+  aw <- merge(unique(ac[, .(check, description, counties, county_intervals)]),
+              dcast(ac[, .(check, predictor, est = ci(hazard_ratio, lo, hi))], check ~ predictor, value.var = "est", fill = ""), by = "check", sort = FALSE)
+  aw <- rbind(s[variant == "S0", .(check = "main", description = "All adults (main analysis)", counties, county_intervals,
+                                   z_age = ci(hr_age, hr_age_lo, hr_age_hi), z_cases = ci(hr_cases, hr_cases_lo, hr_cases_hi), z_density = "",
+                                   z_income = ci(hr_income, hr_income_lo, hr_income_hi))], aw, use.names = TRUE)
+  add("Age association with population density added, and by age band",
+      md(aw[, .(`Fitted to` = description, Counties = counties, `County-intervals` = county_intervals, `Age 65+ share` = z_age, Income = z_income,
+                `Recent cases` = z_cases, `Population density` = z_density)], digits = list(Counties = 0, `County-intervals` = 0)))
+}
+# recorded coverage over the population of each date
+cd <- NULL
+if (file.exists(file.path(DIR_TAB, "coverage_population_date.csv"))) {
+  cd <- rd("coverage_population_date.csv"); cc <- rd("coverage_population_date_county.csv", colClasses = list(character = "fips"))
+  cs <- cd[as.Date(as_of) %in% GRIDS$main[c(1, 5, 10, 11, 13)], .(
+    `Records through` = format(as.Date(data_through), "%d %b %Y"),
+    `Statewide: July 2021 population (%)` = statewide_july2021, `Statewide: population of the date (%)` = statewide_date,
+    `238 counties: July 2021 population (%)` = modelled_july2021, `238 counties: population of the date (%)` = modelled_date,
+    `Median county: July 2021 population (%)` = median_july2021, `Median county: population of the date (%)` = median_date,
+    `Gap 90th - 10th: July 2021 population (points)` = gap_july2021, `Gap 90th - 10th: population of the date (points)` = gap_date)]
+  add("Recorded coverage over the population of July 2021 and of each date", md(cs, digits = setNames(as.list(rep(1, ncol(cs))), names(cs))))
+}
 bl <- rd("baseline_vs_later_uptake.csv")
 add("Baseline coverage and later modelled uptake", md(bl))
 rb <- NULL
@@ -352,6 +377,29 @@ if (exists("s")) {
     V[[sprintf("s_%s_case", id)]] <- ci(s$hr_cases[i], s$hr_cases_lo[i], s$hr_cases_hi[i])
     V[[sprintf("s_%s_n", id)]] <- s$counties[i]
   }
+}
+if (!is.null(ac)) {
+  for (b in c("1649" = "age_16_49", "5064" = "age_50_64", "65up" = "age_65_up")) {
+    x <- ac[check == b & predictor == "z_age"]; tag <- gsub("_", "", sub("^age_", "", b))
+    V[[paste0("ac_age_", tag)]] <- ci(x$hazard_ratio, x$lo, x$hi); V[[paste0("ac_age_", tag, "_pt")]] <- f1(x$hazard_ratio, 2)
+    V[[paste0("ac_base_", tag)]] <- pct0(x$pooled_coverage_baseline_pct)
+  }
+  V$ac_dens <- ac[check == "density" & predictor == "z_density", ci(hazard_ratio, lo, hi)]
+  # how much of the age association, on the log scale, goes when density is added
+  V$ac_dens_share <- pct0(100 * (1 - log(s[variant == "S14", hr_age]) / log(s[variant == "S0", hr_age])))
+  dn <- merge(rd("population_density_county.csv", colClasses = list(character = "fips")), ct[, .(fips, pct65_of_16plus)], by = "fips")
+  V$ac_dens_fold <- f1(exp(sd(log(dn$residents_per_km2)))); V$ac_dens_cor <- f1(dn[excl_county == FALSE, cor(log(residents_per_km2), pct65_of_16plus)], 2)
+}
+if (!is.null(cd)) {
+  e <- cd[.N]; k0 <- cc[excl_county == FALSE]; moved <- k0[order(difference)]
+  V$pd_growth <- pct1(100 * (e$pop16_date / e$pop16_july2021 - 1))
+  V$pd_state_end <- f1(e$statewide_date); V$pd_state_end_fixed <- f1(e$statewide_july2021); V$pd_kept_end <- f1(e$modelled_date)
+  V$pd_med_end <- f1(e$median_date); V$pd_gap_end <- f1(e$gap_date); V$pd_gap_end_fixed <- f1(e$gap_july2021); V$pd_gap_base <- f1(cd[1, gap_date])
+  one <- function(x) sprintf("%s (%s to %s)", x$county, pct1(x$cov_july2021), pct1(x$cov_date))
+  three <- function(x) sprintf("%s, %s and %s", one(x)[1], one(x)[2], one(x)[3])
+  V$pd_falls <- three(moved); V$pd_falls_big <- three(moved[pop16_july2021 > 500000])
+  V$pd_n_fall5 <- moved[difference < -5, .N]; V$pd_rise <- one(moved[.N]); V$pd_rise_pop <- pct0(-moved[.N, pop_change_pct])
+  V$pd_rank <- f1(cor(k0$cov_july2021, k0$cov_date, method = "spearman"), 2)
 }
 xa <- rd("cdc_vs_dshs_coverage_check.csv"); xc <- xa[.N]
 V$cdc_n <- xc$counties; V$cdc_cor <- f1(xc$correlation, 2); V$cdc_rank <- f1(xc$rank_correlation, 2)

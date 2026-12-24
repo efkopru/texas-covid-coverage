@@ -361,6 +361,28 @@
 | S10 | Ends on 30 May 2022 (drops the two half-year intervals) | 238 | 2,380 | 0.84 (0.80 to 0.88) | 1.00 (0.95 to 1.05) | 1.08 (1.05 to 1.11) | 0.34 | 0.78 | 0.26 | 0.14 |
 | S11 | Leaves out counties with fewer than 1,000 adults | 228 | 2,735 | 0.83 (0.77 to 0.88) | 1.05 (0.97 to 1.12) | 1.06 (1.03 to 1.10) | 0.35 | 0.96 | 0.43 | 0.17 |
 | S12 | Same data, R-INLA classic mode with simplified Laplace approximation | 238 | 2,855 | 0.83 (0.78 to 0.88) | 1.05 (0.98 to 1.13) | 1.06 (1.03 to 1.09) | 0.35 | 0.94 | 0.43 | 0.17 |
+| S13 | Population at the start of each interval instead of that of 1 July 2021 | 238 | 2,855 | 0.83 (0.78 to 0.88) | 1.02 (0.96 to 1.10) | 1.07 (1.04 to 1.10) | 0.35 | 0.92 | 0.41 | 0.17 |
+| S14 | Adds population density (residents per square kilometre, log) as a fourth predictor | 238 | 2,855 | 0.90 (0.84 to 0.97) | 1.02 (0.95 to 1.09) | 1.06 (1.03 to 1.09) | 0.33 | 0.94 | 0.43 | 0.17 |
+
+### Age association with population density added, and by age band
+
+| Fitted to | Counties | County-intervals | Age 65+ share | Income | Recent cases | Population density |
+|---|---|---|---|---|---|---|
+| All adults (main analysis) | 238 | 2,855 | 0.83 (0.78 to 0.88) | 1.05 (0.98 to 1.13) | 1.06 (1.03 to 1.09) |  |
+| All adults, population density added | 238 | 2,855 | 0.90 (0.84 to 0.97) | 1.02 (0.95 to 1.09) | 1.06 (1.03 to 1.09) | 1.21 (1.10 to 1.32) |
+| Residents aged 16-49 | 237 | 2,844 | 0.82 (0.78 to 0.88) | 1.04 (0.97 to 1.11) | 1.08 (1.05 to 1.11) |  |
+| Residents aged 50-64 | 234 | 2,798 | 0.85 (0.80 to 0.91) | 1.07 (0.99 to 1.14) | 1.04 (1.01 to 1.08) |  |
+| Residents aged 65 and over | 238 | 2,854 | 0.83 (0.77 to 0.90) | 1.11 (1.02 to 1.20) | 1.06 (1.01 to 1.11) |  |
+
+### Recorded coverage over the population of July 2021 and of each date
+
+| Records through | Statewide: July 2021 population (%) | Statewide: population of the date (%) | 238 counties: July 2021 population (%) | 238 counties: population of the date (%) | Median county: July 2021 population (%) | Median county: population of the date (%) | Gap 90th - 10th: July 2021 population (points) | Gap 90th - 10th: population of the date (points) |
+|---|---|---|---|---|---|---|---|---|
+| 24 May 2021 | 52.5 | 52.6 | 50.9 | 50.9 | 41.3 | 41.3 | 21.7 | 21.7 |
+| 23 Sep 2021 | 68.9 | 68.6 | 66.9 | 66.6 | 54.5 | 54.3 | 22.9 | 22.7 |
+| 25 Feb 2022 | 77.2 | 76.2 | 74.2 | 73.1 | 60.2 | 59.7 | 24.4 | 24.7 |
+| 30 May 2022 | 78.9 | 77.5 | 75.3 | 73.8 | 61.0 | 60.4 | 24.6 | 25.0 |
+| 09 May 2023 | 82.3 | 79.1 | 77.2 | 74.0 | 61.9 | 61.4 | 26.2 | 26.0 |
 
 ### Baseline coverage and later modelled uptake
 

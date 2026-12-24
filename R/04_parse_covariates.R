@@ -32,6 +32,7 @@ pop <- sya[YEAR >= 2, .(pop_total = sum(TOT_POP),
                         pop16 = sum(TOT_POP[AGE >= 16]),
                         pop17 = sum(TOT_POP[AGE >= 17]),
                         pop18 = sum(TOT_POP[AGE >= 18]),
+                        pop50 = sum(TOT_POP[AGE >= 50]),
                         pop65 = sum(TOT_POP[AGE >= 65])),
            by = .(fips, year = 2018L + YEAR)]   # YEAR 2 -> 2020, 3 -> 2021, ...
 setorder(pop, fips, year)

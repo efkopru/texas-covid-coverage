@@ -1,0 +1,88 @@
+23:52:17 | Variant S13: Population at the start of each interval instead of that of 1 July 2021 
+   variant counties county_intervals hr_age hr_income hr_cases sd_county phi_spatial
+    <char>    <int>            <int>  <num>     <num>    <num>     <num>       <num>
+1:     S13      238             2855  0.826     1.024    1.066     0.351        0.92
+23:52:57 | Variant S14: Adds population density (residents per square kilometre, log) as a fourth predictor 
+   variant counties county_intervals hr_age hr_income hr_cases sd_county phi_spatial
+    <char>    <int>            <int>  <num>     <num>    <num>     <num>       <num>
+1:     S14      238             2855  0.902     1.019    1.061     0.333        0.94
+23:53:34 | Residents aged 16-49: 237 counties, 2844 county-intervals 
+   predictor hazard_ratio    lo    hi
+      <char>        <num> <num> <num>
+1:     z_age        0.825 0.776 0.876
+2:  z_income        1.040 0.972 1.113
+3:   z_cases        1.076 1.046 1.108
+23:54:06 | Residents aged 50-64: 234 counties, 2798 county-intervals 
+   predictor hazard_ratio    lo    hi
+      <char>        <num> <num> <num>
+1:     z_age        0.851 0.797 0.908
+2:  z_income        1.065 0.991 1.145
+3:   z_cases        1.044 1.006 1.083
+23:54:36 | Residents aged 65 and over: 238 counties, 2854 county-intervals 
+   predictor hazard_ratio    lo    hi
+      <char>        <num> <num> <num>
+1:     z_age        0.832 0.771 0.897
+2:  z_income        1.106 1.018 1.203
+3:   z_cases        1.060 1.011 1.113
+        check counties county_intervals predictor              est
+       <char>    <int>            <int>    <char>           <char>
+ 1:   density      238             2855     z_age 0.90 (0.84-0.97)
+ 2:   density      238             2855  z_income 1.02 (0.95-1.09)
+ 3:   density      238             2855   z_cases 1.06 (1.03-1.09)
+ 4:   density      238             2855 z_density 1.21 (1.10-1.32)
+ 5: age_16_49      237             2844     z_age 0.82 (0.78-0.88)
+ 6: age_16_49      237             2844  z_income 1.04 (0.97-1.11)
+ 7: age_16_49      237             2844   z_cases 1.08 (1.05-1.11)
+ 8: age_50_64      234             2798     z_age 0.85 (0.80-0.91)
+ 9: age_50_64      234             2798  z_income 1.07 (0.99-1.14)
+10: age_50_64      234             2798   z_cases 1.04 (1.01-1.08)
+11: age_65_up      238             2854     z_age 0.83 (0.77-0.90)
+12: age_65_up      238             2854  z_income 1.11 (1.02-1.20)
+13: age_65_up      238             2854   z_cases 1.06 (1.01-1.11)
+23:55:08 | Population density: one standard deviation is 6.6-fold; correlation of its log with the 65+ share over the 238 modelled counties: -0.51 
+
+Recorded coverage over the population of July 2021 and of each date:
+    data_through statewide_july2021 statewide_date modelled_july2021 modelled_date median_july2021 median_date gap_july2021 gap_date sd_july2021 sd_date
+          <Date>              <num>          <num>             <num>         <num>           <num>       <num>        <num>    <num>       <num>   <num>
+ 1:   2021-05-24              52.48          52.56             50.86         50.95           41.27       41.28        21.73    21.72        8.42    8.42
+ 2:   2021-06-22              56.59          56.62             54.85         54.87           43.53       43.54        21.56    21.56        8.76    8.76
+ 3:   2021-07-21              59.38          59.31             57.48         57.41           45.16       45.17        22.59    22.59        9.05    9.04
+ 4:   2021-08-21              64.97          64.78             62.99         62.80           50.27       50.20        23.21    23.09        9.48    9.46
+ 5:   2021-09-23              68.92          68.60             66.92         66.58           54.49       54.33        22.87    22.69        9.68    9.65
+ 6:   2021-10-25              70.82          70.35             68.77         68.29           55.94       55.75        22.78    22.33        9.76    9.72
+ 7:   2021-11-20              72.40          71.82             70.20         69.60           57.14       56.86        23.23    22.91        9.87    9.82
+ 8:   2021-12-21              74.21          73.49             71.78         71.04           58.45       58.12        23.60    23.02       10.07   10.01
+ 9:   2022-01-21              76.02          75.15             73.35         72.46           59.56       59.23        24.07    24.13       10.25   10.20
+10:   2022-02-25              77.20          76.16             74.18         73.13           60.21       59.70        24.37    24.69       10.34   10.30
+11:   2022-05-30              78.93          77.47             75.25         73.77           61.02       60.43        24.60    24.97       10.47   10.48
+12:   2022-11-20              81.06          78.71             76.61         74.28           61.70       61.33        25.90    25.66       10.69   10.68
+13:   2023-05-09              82.30          79.06             77.22         74.05           61.91       61.42        26.24    25.97       10.82   10.76
+       county pop_change_pct cov_july2021 cov_date difference
+       <char>          <num>        <num>    <num>      <num>
+1:    Kaufman           16.2         65.2     56.2       -9.1
+2:   Rockwall           12.1         74.3     66.3       -8.0
+3:       Hays            9.9         77.3     70.3       -7.0
+4: Williamson            9.1         83.4     76.5       -7.0
+5:      Comal            9.9         73.9     67.3       -6.7
+6:     Collin            8.5         83.4     76.9       -6.5
+7:     Howard          -12.0         51.4     58.4        7.0
+8:      Garza          -31.5         62.4     91.1       28.6
+    variant counties county_intervals              age           income            cases sd_county   phi sd_traj sd_ci
+     <char>    <int>            <int>           <char>           <char>           <char>     <num> <num>   <num> <num>
+ 1:      S0      238             2855 0.83 (0.78-0.88) 1.05 (0.98-1.13) 1.06 (1.03-1.09)      0.35  0.94    0.43  0.17
+ 2:      S1      238             3092 0.81 (0.76-0.86) 1.04 (0.97-1.11) 1.05 (1.02-1.09)      0.35  0.92    0.45  0.22
+ 3:      S2      238             4279 0.84 (0.79-0.89) 1.05 (0.98-1.13) 1.03 (1.00-1.06)      0.40  0.90    0.47  0.20
+ 4:      S3      242             2903 0.77 (0.72-0.82) 1.10 (1.02-1.18) 1.06 (1.03-1.09)      0.37  0.96    0.46  0.17
+ 5:      S4      252             2937 0.78 (0.73-0.84) 1.01 (0.94-1.09) 1.06 (1.03-1.09)      0.43  0.96    0.48  0.16
+ 6:      S5      238             2855 0.83 (0.78-0.88) 1.05 (0.98-1.13) 1.05 (1.02-1.08)      0.35  0.93    0.43  0.17
+ 7:      S6      238             2855 0.82 (0.77-0.88) 1.05 (0.98-1.13) 1.06 (1.03-1.09)      0.36  0.94    0.43  0.17
+ 8:      S7      238             2815 0.84 (0.80-0.89) 1.05 (0.98-1.12) 1.06 (1.03-1.09)      0.35  0.92    0.37  0.18
+ 9:      S8      238             2855 0.88 (0.85-0.92) 1.03 (0.98-1.07) 1.07 (1.04-1.10)      0.19  0.92    0.34  0.17
+10:      S9      215             2580 0.84 (0.79-0.89) 1.08 (1.00-1.16) 1.05 (1.02-1.08)      0.32  0.94    0.42  0.17
+11:     S10      238             2380 0.84 (0.80-0.88) 1.00 (0.95-1.05) 1.08 (1.05-1.11)      0.34  0.78    0.26  0.14
+12:     S11      228             2735 0.83 (0.77-0.88) 1.05 (0.97-1.12) 1.06 (1.03-1.10)      0.35  0.96    0.43  0.17
+13:     S12      238             2855 0.83 (0.78-0.88) 1.05 (0.98-1.13) 1.06 (1.03-1.09)      0.35  0.94    0.43  0.17
+14:     S13      238             2855 0.83 (0.78-0.88) 1.02 (0.96-1.10) 1.07 (1.04-1.10)      0.35  0.92    0.41  0.17
+15:     S14      238             2855 0.90 (0.84-0.97) 1.02 (0.95-1.09) 1.06 (1.03-1.09)      0.33  0.94    0.43  0.17
+23:55:09 | Done. 
+exit=0

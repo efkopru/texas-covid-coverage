@@ -540,10 +540,10 @@ ho_over5,63
 ho_over10,6
 ho_worst,"Live Oak (predicted 68%, recorded 47%)"
 ho_in95,97%
-sens_age,0.77 to 0.88
+sens_age,0.77 to 0.90
 sens_inc,1.00 to 1.10
 sens_case,1.03 to 1.08
-sens_n,12
+sens_n,14
 sens_phi,0.78 to 0.96
 s_S0_age,0.83 (0.78 to 0.88)
 s_S0_inc,1.05 (0.98 to 1.13)
@@ -597,6 +597,41 @@ s_S12_age,0.83 (0.78 to 0.88)
 s_S12_inc,1.05 (0.98 to 1.13)
 s_S12_case,1.06 (1.03 to 1.09)
 s_S12_n,238
+s_S13_age,0.83 (0.78 to 0.88)
+s_S13_inc,1.02 (0.96 to 1.10)
+s_S13_case,1.07 (1.04 to 1.10)
+s_S13_n,238
+s_S14_age,0.90 (0.84 to 0.97)
+s_S14_inc,1.02 (0.95 to 1.09)
+s_S14_case,1.06 (1.03 to 1.09)
+s_S14_n,238
+ac_age_1649,0.82 (0.78 to 0.88)
+ac_age_1649_pt,0.82
+ac_base_1649,41%
+ac_age_5064,0.85 (0.80 to 0.91)
+ac_age_5064_pt,0.85
+ac_base_5064,61%
+ac_age_65up,0.83 (0.77 to 0.90)
+ac_age_65up_pt,0.83
+ac_base_65up,71%
+ac_dens,1.21 (1.10 to 1.32)
+ac_dens_share,45%
+ac_dens_fold,6.6
+ac_dens_cor,-0.51
+pd_growth,4.1%
+pd_state_end,79.1
+pd_state_end_fixed,82.3
+pd_kept_end,74.0
+pd_med_end,61.4
+pd_gap_end,26.0
+pd_gap_end_fixed,26.2
+pd_gap_base,21.7
+pd_falls,"Kaufman (65.2% to 56.2%), Rockwall (74.3% to 66.3%) and Hays (77.3% to 70.3%)"
+pd_falls_big,"Williamson (83.4% to 76.5%), Collin (83.4% to 76.9%) and Montgomery (74.6% to 68.1%)"
+pd_n_fall5,17
+pd_rise,Garza (62.4% to 91.1%)
+pd_rise_pop,31%
+pd_rank,0.97
 cdc_n,237
 cdc_cor,0.65
 cdc_rank,0.93
