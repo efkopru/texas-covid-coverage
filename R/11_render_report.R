@@ -8,7 +8,8 @@
 # docs/01_source_inventory.md -> docs/01_source_inventory.html
 # docs/02_report.md           -> docs/02_report.html          (figures embedded)
 # docs/03_early_rollout.md    -> docs/03_early_rollout.html   (figures embedded)
-# The Markdown files stay the source of truth; the HTML is only for reading.
+# The Markdown files stay the source of truth; the HTML is only for reading. For that it gets a contents list, a
+# bar with links to the interactive map and the other documents, and links on "section 4.5" and the like.
 
 source("R/_common.R")
 stopifnot(requireNamespace("commonmark", quietly = TRUE), requireNamespace("base64enc", quietly = TRUE))
@@ -33,11 +34,35 @@ table { border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tab
 th, td { padding: 0.38rem 0.7rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 th { color: var(--ink2); font-weight: 600; border-bottom: 2px solid var(--rule); }
 td[align=right], th[align=right] { text-align: right; }
+.interval { white-space: nowrap; }
+table:has(th:nth-child(10)) { font-size: 0.8rem; }          /* ten columns or more: tighter, so that the text has room */
+table:has(th:nth-child(10)) :is(th, td) { padding: 0.36rem 0.4rem; }
 thead:not(:has(th:not(:empty))) { display: none; }   /* a header row with no text in it */
+/* the bar on top; the contents list, which stands beside the text where there is room and above it where there is not */
+.bar { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--rule); }
+.bar nav { display: flex; gap: 1.15rem; max-width: 60rem; margin: 0 auto; padding: 0.55rem 1.25rem; font-size: 0.88rem; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+.bar a { color: var(--ink2); text-decoration: none; }
+.bar a:hover { color: var(--ink); text-decoration: underline; }
+.bar [aria-current] { font-weight: 600; }
+h2, h3, .toc { scroll-margin-top: 3.2rem; }
+.toc { margin: 1.6rem 0 0; padding: 0.8rem 1.1rem 0.9rem; background: var(--wash); border-radius: 6px; font-size: 0.9rem; line-height: 1.45; }
+.toc p { margin: 0 0 0.35rem; font-weight: 600; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc ul ul { padding-left: 0.9rem; }
+.toc li { max-width: none; padding: 0.13rem 0; }
+.toc a { color: var(--ink2); text-decoration: none; }
+.toc a:hover { color: var(--accent); text-decoration: underline; }
+@media (min-width: 44rem) and (max-width: 79.99rem) { .toc > ul { columns: 2; column-gap: 2rem; } .toc > ul > li { break-inside: avoid; } }
+@media (min-width: 80rem) {
+  main, .bar nav { margin-left: max(18.5rem, calc(50vw - 30rem)); }
+  .bar .up { display: none; }
+  .toc { position: fixed; top: 3.2rem; bottom: 0; left: calc(max(18.5rem, 50vw - 30rem) - 17.5rem); width: 16.5rem; margin: 0; padding: 1.1rem 0.6rem 1.5rem 0; background: none; overflow-y: auto; }
+}
 blockquote { margin: 1rem 0; padding: 0.2rem 1rem; border-left: 3px solid var(--rule); color: var(--ink2); }
 /* on paper: always the light colours, full-width text, and no figure or table row split across pages */
 @page { size: Letter; margin: 19mm 19mm 20mm; }
 @media print {
+  .bar, .toc { display: none; }
   :root { --surface:#ffffff; --ink:#0b0b0b; --ink2:#3a3936; --muted:#6f6d67; --rule:#cfcdc4; --accent:#1c5cab; --wash:#f3f2ee; }
   body { font-size: 10.5pt; line-height: 1.45; }
   main { max-width: none; padding: 0; }
@@ -51,10 +76,43 @@ blockquote { margin: 1rem 0; padding: 0.2rem 1rem; border-left: 3px solid var(--
 }
 "
 
+# The documents by the names the bar gives them. The map's address holds in the project folder and on the web copy.
+DOCS <- c("00_summary.html" = "Summary", "01_source_inventory.html" = "Sources", "02_report.html" = "Full report",
+          "03_early_rollout.html" = "Early rollout")
+document_bar <- function(this) {
+  link <- ifelse(names(DOCS) == this, sprintf('<span aria-current="page">%s</span>', DOCS), sprintf('<a href="%s">%s</a>', names(DOCS), DOCS))
+  paste0('<header class="bar"><nav aria-label="Documents"><a class="up" href="#contents">Contents</a><a href="../site/index.html">Interactive map</a>',
+         paste(link, collapse = ""), "</nav></header>\n")
+}
+# Gives every heading the anchor that GitHub gives it (so that a link to a section works in both places), turns mentions
+# of a numbered section into links to it, and puts a contents list before the first section.
+add_navigation <- function(body) {
+  h <- gregexpr("<h[23]>.*?</h[23]>", body, perl = TRUE)
+  heading <- regmatches(body, h)[[1]]
+  level <- substr(heading, 3, 3); title <- gsub("</?h[23]>", "", heading)
+  id <- gsub(" ", "-", gsub("[^a-z0-9 _-]", "", tolower(gsub("<[^>]+>|&[a-z]+;", "", title))))
+  stopifnot(length(id) > 1, level[1] == "2", nzchar(id), !anyDuplicated(id))
+  regmatches(body, h)[[1]] <- sprintf('<h%s id="%s">%s</h%s>', level, id, title, level)
+  # Left alone: sections of another document ("section 7 of the main report", "its section 4") and numbers not found here
+  target <- setNames(id, sub("^([0-9]+([.][0-9]+)?).*$", "\\1", title))
+  m <- gregexpr("(?<!its\\s)\\b[Ss]ections?\\s[0-9]([.][0-9])?((, | and | to )[0-9]([.][0-9])?)*(?![0-9])(?!\\sof\\b)", body, perl = TRUE)
+  regmatches(body, m)[[1]] <- vapply(regmatches(body, m)[[1]], function(s) {
+    k <- gregexpr("[0-9]([.][0-9])?", s); n <- regmatches(s, k)[[1]]
+    if (length(n) == 1) return(if (n %in% names(target)) sprintf('<a href="#%s">%s</a>', target[[n]], s) else s)
+    regmatches(s, k)[[1]] <- vapply(n, function(x) if (x %in% names(target)) sprintf('<a href="#%s">%s</a>', target[[x]], x) else x, "")
+    s
+  }, "")
+  item <- sprintf('<a href="#%s">%s</a>', id, title)
+  part <- tapply(seq_along(id), cumsum(level == "2"), function(i)
+    paste0("<li>", item[i[1]], if (length(i) > 1) paste0("<ul>", paste0("<li>", item[i[-1]], "</li>", collapse = ""), "</ul>"), "</li>"))
+  contents <- paste0('<nav class="toc" id="contents" aria-label="Contents"><p>Contents</p><ul>', paste(part, collapse = ""), "</ul></nav>\n")
+  sub("<h2 ", paste0(contents, "<h2 "), body, fixed = TRUE)
+}
+
 # title and description go into the head, where search engines and link previews look for them
 render <- function(md_file, html_file, title, description) {
   txt <- paste(readLines(md_file, encoding = "UTF-8", warn = FALSE), collapse = "\n")
-  body <- commonmark::markdown_html(txt, extensions = c("table", "autolink", "strikethrough"))
+  body <- add_navigation(commonmark::markdown_html(txt, extensions = c("table", "autolink", "strikethrough")))
   # embed local PNG figures
   m <- gregexpr('<img src="([^"]+[.]png)"', body)
   srcs <- unique(sub('<img src="', "", sub('"$', "", regmatches(body, m)[[1]])))
@@ -65,12 +123,14 @@ render <- function(md_file, html_file, title, description) {
   # links between these documents point at their HTML versions (other
   # Markdown files, such as the README, have no HTML copy and keep their link)
   body <- gsub('href="(00_summary|01_source_inventory|02_report|03_early_rollout)[.]md(#[^"]*)?"', 'href="\\1.html\\2"', body)
+  # in a table, a line may break between an estimate and its interval but not inside the interval
+  body <- gsub("<td>(-?[0-9.,]+) ([(]-?[0-9.,]+ to -?[0-9.,]+[)])</td>", '<td>\\1 <span class="interval">\\2</span></td>', body)
   body <- gsub("<table>", '<div class="tablewrap"><table>', body, fixed = TRUE)
   body <- gsub("</table>", "</table></div>", body, fixed = TRUE)
   html <- paste0('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">',
                  '<meta name="viewport" content="width=device-width, initial-scale=1">',
                  "<title>", title, "</title>", '<meta name="description" content="', description, '">',
-                 "<style>", css, "</style></head><body><main>\n", body, "\n</main></body></html>\n")
+                 "<style>", css, "</style></head><body>\n", document_bar(basename(html_file)), "<main>\n", body, "\n</main></body></html>\n")
   con <- file(html_file, open = "wb"); writeLines(enc2utf8(html), con, useBytes = TRUE); close(con)
   msg("Wrote %s (%.1f MB)", html_file, file.size(html_file) / 1e6)
 }
@@ -113,6 +173,7 @@ html_to_pdf <- function(html_file, pdf_file) {
   exe <- find_browser()
   if (is.na(exe)) { msg("No Edge or Chrome found, so %s was not written", pdf_file); return(invisible(FALSE)) }
   html <- paste(readLines(html_file, encoding = "UTF-8", warn = FALSE), collapse = "\n")
+  html <- gsub("(?s)<header.*?</header>|<nav.*?</nav>", "", html, perl = TRUE)      # links are of no use on paper
   html <- gsub('<a href="[^"]*">(.*?)</a>', "\\1", html, perl = TRUE)
   stopifnot(!grepl("<a ", html, fixed = TRUE))
   work <- tempfile("txcov_pdf_"); dir.create(work)

@@ -19,11 +19,35 @@ table { border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tab
 th, td { padding: 0.38rem 0.7rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 th { color: var(--ink2); font-weight: 600; border-bottom: 2px solid var(--rule); }
 td[align=right], th[align=right] { text-align: right; }
+.interval { white-space: nowrap; }
+table:has(th:nth-child(10)) { font-size: 0.8rem; }          /* ten columns or more: tighter, so that the text has room */
+table:has(th:nth-child(10)) :is(th, td) { padding: 0.36rem 0.4rem; }
 thead:not(:has(th:not(:empty))) { display: none; }   /* a header row with no text in it */
+/* the bar on top; the contents list, which stands beside the text where there is room and above it where there is not */
+.bar { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--rule); }
+.bar nav { display: flex; gap: 1.15rem; max-width: 60rem; margin: 0 auto; padding: 0.55rem 1.25rem; font-size: 0.88rem; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+.bar a { color: var(--ink2); text-decoration: none; }
+.bar a:hover { color: var(--ink); text-decoration: underline; }
+.bar [aria-current] { font-weight: 600; }
+h2, h3, .toc { scroll-margin-top: 3.2rem; }
+.toc { margin: 1.6rem 0 0; padding: 0.8rem 1.1rem 0.9rem; background: var(--wash); border-radius: 6px; font-size: 0.9rem; line-height: 1.45; }
+.toc p { margin: 0 0 0.35rem; font-weight: 600; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc ul ul { padding-left: 0.9rem; }
+.toc li { max-width: none; padding: 0.13rem 0; }
+.toc a { color: var(--ink2); text-decoration: none; }
+.toc a:hover { color: var(--accent); text-decoration: underline; }
+@media (min-width: 44rem) and (max-width: 79.99rem) { .toc > ul { columns: 2; column-gap: 2rem; } .toc > ul > li { break-inside: avoid; } }
+@media (min-width: 80rem) {
+  main, .bar nav { margin-left: max(18.5rem, calc(50vw - 30rem)); }
+  .bar .up { display: none; }
+  .toc { position: fixed; top: 3.2rem; bottom: 0; left: calc(max(18.5rem, 50vw - 30rem) - 17.5rem); width: 16.5rem; margin: 0; padding: 1.1rem 0.6rem 1.5rem 0; background: none; overflow-y: auto; }
+}
 blockquote { margin: 1rem 0; padding: 0.2rem 1rem; border-left: 3px solid var(--rule); color: var(--ink2); }
 /* on paper: always the light colours, full-width text, and no figure or table row split across pages */
 @page { size: Letter; margin: 19mm 19mm 20mm; }
 @media print {
+  .bar, .toc { display: none; }
   :root { --surface:#ffffff; --ink:#0b0b0b; --ink2:#3a3936; --muted:#6f6d67; --rule:#cfcdc4; --accent:#1c5cab; --wash:#f3f2ee; }
   body { font-size: 10.5pt; line-height: 1.45; }
   main { max-width: none; padding: 0; }
@@ -35,7 +59,9 @@ blockquote { margin: 1rem 0; padding: 0.2rem 1rem; border-left: 3px solid var(--
   .tablewrap { overflow: visible; break-inside: avoid; } table { width: 100%; font-size: 9pt; } tr { break-inside: avoid; }
   p:has(+ .tablewrap) { break-after: avoid; }
 }
-</style></head><body><main>
+</style></head><body>
+<header class="bar"><nav aria-label="Documents"><a class="up" href="#contents">Contents</a><a href="../site/index.html">Interactive map</a><a href="00_summary.html">Summary</a><span aria-current="page">Sources</span><a href="02_report.html">Full report</a><a href="03_early_rollout.html">Early rollout</a></nav></header>
+<main>
 <h1>Source inventory, study period and outcome definition</h1>
 <p>Bayesian spatiotemporal small-area analysis of COVID-19 vaccination coverage across Texas counties.</p>
 <p>Statements about the data were checked against downloaded files. A few statements rest on other material and say
@@ -46,7 +72,8 @@ The checks are in <a href="../R/03_verify_vaccination.R">R/03_verify_vaccination
 <a href="../logs/03_verify_vaccination.log">logs/03_verify_vaccination.log</a> and the tables named <code>verify_*.csv</code> in
 <a href="../outputs/tables">outputs/tables</a>. Sources were retrieved on 20 November 2026; the DSHS news releases (source I)
 on 21 November 2026.</p>
-<h2>1. What the verification found</h2>
+<nav class="toc" id="contents" aria-label="Contents"><p>Contents</p><ul><li><a href="#1-what-the-verification-found">1. What the verification found</a></li><li><a href="#2-decisions-that-follow">2. Decisions that follow</a></li><li><a href="#3-source-inventory">3. Source inventory</a><ul><li><a href="#a-texas-dshs-covid-19-vaccine-data-by-county-workbook-primary-source">A. Texas DSHS, &quot;COVID-19 Vaccine Data by County&quot; workbook (primary source)</a></li><li><a href="#b-daily-csv-copies-of-the-workbooks-by-county-sheet-verification-and-revision-history">B. Daily CSV copies of the workbook's &quot;By County&quot; sheet (verification and revision history)</a></li><li><a href="#c-cdc-covid-19-vaccinations-in-the-united-states-county-cross-check-only">C. CDC, &quot;COVID-19 Vaccinations in the United States, County&quot; (cross-check only)</a></li><li><a href="#d-county-health-departments">D. County health departments</a></li><li><a href="#e-us-census-bureau-population-estimates-vintage-2025-denominators-age-composition">E. U.S. Census Bureau population estimates, Vintage 2025 (denominators, age composition)</a></li><li><a href="#f-american-community-survey-2019-2023-five-year-estimates-median-household-income">F. American Community Survey 2019-2023 five-year estimates (median household income)</a></li><li><a href="#g-texas-dshs-reported-covid-19-cases-by-county">G. Texas DSHS reported COVID-19 cases by county</a></li><li><a href="#h-census-bureau-county-boundaries-and-adjacency">H. Census Bureau county boundaries and adjacency</a></li><li><a href="#i-texas-dshs-news-releases-on-vaccine-eligibility-timeline-only">I. Texas DSHS news releases on vaccine eligibility (timeline only)</a></li></ul></li><li><a href="#4-checks-requested-in-the-study-brief">4. Checks requested in the study brief</a><ul><li><a href="#41-county-of-residence">4.1 County of residence</a></li><li><a href="#42-age-eligibility">4.2 Age eligibility</a></li><li><a href="#43-missing-or-suppressed-values">4.3 Missing or suppressed values</a></li><li><a href="#44-retrospective-revisions">4.4 Retrospective revisions</a></li><li><a href="#45-reporting-backlogs">4.5 Reporting backlogs</a></li><li><a href="#46-rounded-or-capped-percentages">4.6 Rounded or capped percentages</a></li></ul></li><li><a href="#5-outcome-definitions">5. Outcome definitions</a></li><li><a href="#6-predictors">6. Predictors</a></li></ul></nav>
+<h2 id="1-what-the-verification-found">1. What the verification found</h2>
 <ol>
 <li><strong>The proposed outcome (first dose, adults 18+, by county and month) cannot be built for the main rollout.</strong>
 CDC's county file is the only source with an 18+ count, and it has no Texas county data before
@@ -74,7 +101,7 @@ read as coverage of residents.</li>
 cell for cell on all 21 dates where both exist (5,334 county counts), and a table still served by Harris County
 Public Health reproduces the final workbook's Harris County count exactly (3,588,122).</li>
 </ol>
-<h2>2. Decisions that follow</h2>
+<h2 id="2-decisions-that-follow">2. Decisions that follow</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -264,8 +291,8 @@ Public Health reproduces the final workbook's Harris County count exactly (3,588
 editions on purpose: by mid-2022 the net change in most small counties was smaller than routine record corrections
 (in the last four editions 35 to 48 counties show a net fall in their adult count). Two sensitivity grids are built
 alongside the main one: one adds 23 April to 24 May 2021, one keeps every near-monthly edition after May 2022.</p>
-<h2>3. Source inventory</h2>
-<h3>A. Texas DSHS, &quot;COVID-19 Vaccine Data by County&quot; workbook (primary source)</h3>
+<h2 id="3-source-inventory">3. Source inventory</h2>
+<h3 id="a-texas-dshs-covid-19-vaccine-data-by-county-workbook-primary-source">A. Texas DSHS, &quot;COVID-19 Vaccine Data by County&quot; workbook (primary source)</h3>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -318,7 +345,7 @@ alongside the main one: one adds 23 April to 24 May 2021, one keeps every near-m
 </table></div>
 <p>Problems found in this source:</p>
 <ul>
-<li><strong>Late county assignment.</strong> See finding 3 and section 4.4.</li>
+<li><strong>Late county assignment.</strong> See finding 3 and <a href="#44-retrospective-revisions">section 4.4</a>.</li>
 <li><strong>One faulty daily edition</strong> (12 March 2021: the &quot;at least one dose&quot; and &quot;fully vaccinated&quot; columns are
 interchanged, so the one-dose total appears to fall by 2.15 million and return the next day) and one at the end
 of the daily archive (6 October 2021: 271,000 people moved from counties to &quot;Other&quot;, not present in the next
@@ -332,9 +359,9 @@ understate statewide first doses by that margin.</li>
 <li><strong>Reporting lag.</strong> By vaccination date, the first edition after a month ended already held 86% to 99% of that
 month's eventual first doses, typically 94-98% (<a href="../outputs/tables/verify_06b_backlog_completeness.csv">verify_06b</a>).
 Counts by report date therefore shift a few percent of each period's doses into the next one.</li>
-<li><strong>Non-residents.</strong> See finding 5 and section 4.1.</li>
+<li><strong>Non-residents.</strong> See finding 5 and <a href="#41-county-of-residence">section 4.1</a>.</li>
 </ul>
-<h3>B. Daily CSV copies of the workbook's &quot;By County&quot; sheet (verification and revision history)</h3>
+<h3 id="b-daily-csv-copies-of-the-workbooks-by-county-sheet-verification-and-revision-history">B. Daily CSV copies of the workbook's &quot;By County&quot; sheet (verification and revision history)</h3>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -361,11 +388,11 @@ Counts by report date therefore shift a few percent of each period's doses into 
 </tr>
 <tr>
 <td>Use</td>
-<td>Day-by-day history of revisions (sections 4.4, 4.5). <strong>Not used for any modelled quantity of the main analysis.</strong> The extension to early 2021 (<a href="03_early_rollout.html">03_early_rollout.md</a>) takes its county counts before the baseline, and the priority-group populations, from these copies.</td>
+<td>Day-by-day history of revisions (sections <a href="#44-retrospective-revisions">4.4</a>, <a href="#45-reporting-backlogs">4.5</a>). <strong>Not used for any modelled quantity of the main analysis.</strong> The extension to early 2021 (<a href="03_early_rollout.html">03_early_rollout.md</a>) takes its county counts before the baseline, and the priority-group populations, from these copies.</td>
 </tr>
 </tbody>
 </table></div>
-<h3>C. CDC, &quot;COVID-19 Vaccinations in the United States, County&quot; (cross-check only)</h3>
+<h3 id="c-cdc-covid-19-vaccinations-in-the-united-states-county-cross-check-only">C. CDC, &quot;COVID-19 Vaccinations in the United States, County&quot; (cross-check only)</h3>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -417,7 +444,7 @@ population. CDC's 18+ total is 98.6-100.0% of DSHS's 16+ total, although it shou
 systems counted the same people. Several of the counties with the largest positive gaps host large military
 installations (Bell, Wichita, El Paso, Bexar, Tom Green), which is the pattern that doses given by federal agencies
 and added by CDC would produce. The files do not state the cause.</p>
-<h3>D. County health departments</h3>
+<h3 id="d-county-health-departments">D. County health departments</h3>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -463,7 +490,7 @@ and added by CDC would produce. The files do not state the cause.</p>
 repeat DSHS registry numbers, usually as percentages, for a single county. The Harris County table is useful as
 confirmation that the archived workbook is the state's final record. This was a targeted look at the largest
 counties, not an exhaustive search of all local health departments.</p>
-<h3>E. U.S. Census Bureau population estimates, Vintage 2025 (denominators, age composition)</h3>
+<h3 id="e-us-census-bureau-population-estimates-vintage-2025-denominators-age-composition">E. U.S. Census Bureau population estimates, Vintage 2025 (denominators, age composition)</h3>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -490,7 +517,7 @@ counties, not an exhaustive search of all local health departments.</p>
 </tr>
 </tbody>
 </table></div>
-<h3>F. American Community Survey 2019-2023 five-year estimates (median household income)</h3>
+<h3 id="f-american-community-survey-2019-2023-five-year-estimates-median-household-income">F. American Community Survey 2019-2023 five-year estimates (median household income)</h3>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -517,7 +544,7 @@ counties, not an exhaustive search of all local health departments.</p>
 </tr>
 </tbody>
 </table></div>
-<h3>G. Texas DSHS reported COVID-19 cases by county</h3>
+<h3 id="g-texas-dshs-reported-covid-19-cases-by-county">G. Texas DSHS reported COVID-19 cases by county</h3>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -548,7 +575,7 @@ counties, not an exhaustive search of all local health departments.</p>
 </tr>
 </tbody>
 </table></div>
-<h3>H. Census Bureau county boundaries and adjacency</h3>
+<h3 id="h-census-bureau-county-boundaries-and-adjacency">H. Census Bureau county boundaries and adjacency</h3>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -571,7 +598,7 @@ counties, not an exhaustive search of all local health departments.</p>
 </tr>
 </tbody>
 </table></div>
-<h3>I. Texas DSHS news releases on vaccine eligibility (timeline only)</h3>
+<h3 id="i-texas-dshs-news-releases-on-vaccine-eligibility-timeline-only">I. Texas DSHS news releases on vaccine eligibility (timeline only)</h3>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -598,8 +625,8 @@ counties, not an exhaustive search of all local health departments.</p>
 </tr>
 </tbody>
 </table></div>
-<h2>4. Checks requested in the study brief</h2>
-<h3>4.1 County of residence</h3>
+<h2 id="4-checks-requested-in-the-study-brief">4. Checks requested in the study brief</h2>
+<h3 id="41-county-of-residence">4.1 County of residence</h3>
 <p>DSHS and CDC both state that counts are by the recipient's county of residence. Three findings limit that:</p>
 <ul>
 <li>People with no usable address are in &quot;Other&quot;: 1.2% of first-dose recipients after the April 2021 fix, 3.0% by 2023.</li>
@@ -615,7 +642,7 @@ people who were not usual residents. Those counties are kept out of the uptake m
 Neighbouring counties below 100% (La Salle 97%, Jim Hogg 93%, Zavala 92%) may be affected to a smaller degree
 and are kept.</li>
 </ul>
-<h3>4.2 Age eligibility</h3>
+<h3 id="42-age-eligibility">4.2 Age eligibility</h3>
 <p>All Texans aged 16+ became eligible on 29 March 2021 (DSHS news release of 23 March 2021, source I), so eligibility
 did not change for the 16+ group at any point in the modelled period of the main analysis. The records agree: no
 one under 16 appears before the 25 May 2021 edition and no one under 12 before 12 November 2021.</p>
@@ -624,9 +651,9 @@ residents from 14 December 2020, people aged 65+ and people with a chronic medic
 school and child-care staff from 3 March, people aged 50-64 from 15 March. By DSHS's own county estimates the
 first two phases covered at most 60% of adults statewide. This matters only for the extension to early 2021,
 which sets it out in its section 4.</p>
-<h3>4.3 Missing or suppressed values</h3>
+<h3 id="43-missing-or-suppressed-values">4.3 Missing or suppressed values</h3>
 <p>DSHS: none; every county has a count in every edition. CDC: see source C. ACS: one county (source F).</p>
-<h3>4.4 Retrospective revisions</h3>
+<h3 id="44-retrospective-revisions">4.4 Retrospective revisions</h3>
 <ul>
 <li>15 April 2021 edition: 662,780 people left the &quot;Other&quot; row and county counts rose by 807,099 in one day, against
 about 135,000 on the days either side (<a href="../outputs/tables/verify_13a_unassigned_daily.csv">verify_13a</a>,
@@ -645,14 +672,14 @@ copies show that these movements ended around 10 May: falls in county counts sum
 239 persons per edition statewide) and concentrated in counties with fewer than 5,000 adults
 (<a href="../outputs/tables/verify_14_count_falls_by_edition.csv">verify_14</a>).</li>
 </ul>
-<h3>4.5 Reporting backlogs</h3>
+<h3 id="45-reporting-backlogs">4.5 Reporting backlogs</h3>
 <p>See source A (reporting lag) and <a href="../outputs/tables/verify_06_first_dose_by_vaxdate_across_editions.csv">verify_06</a>.
 First doses given in January 2021 numbered 1,754,542 in the 25 May 2021 edition and 1,827,899 in the final edition,
 a 4% later addition. Counts in this study are by report date.</p>
-<h3>4.6 Rounded or capped percentages</h3>
+<h3 id="46-rounded-or-capped-percentages">4.6 Rounded or capped percentages</h3>
 <p>The sources used for modelling give counts, so no percentage is used. Where percentages are all that exist (CDC's
 capped fields, Harris County's two-decimal series) they were documented and set aside.</p>
-<h2>5. Outcome definitions</h2>
+<h2 id="5-outcome-definitions">5. Outcome definitions</h2>
 <ul>
 <li><strong>Recorded coverage</strong> (observed, not modelled): residents aged 16+ recorded with at least one dose by the edition's
 data-through date, divided by the Census estimate of residents aged 16+ on 1 July 2021. People of unknown age
@@ -665,7 +692,7 @@ zero and the row is flagged (40 of 2,855 rows, 257 persons in total).</li>
 </ul>
 <p>Both quantities describe vaccine receipt as recorded in the state registry. They say nothing about willingness or
 acceptance, which would need survey data.</p>
-<h2>6. Predictors</h2>
+<h2 id="6-predictors">6. Predictors</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
