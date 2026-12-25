@@ -18,7 +18,7 @@ css <- "
 :root { --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781; --rule:#e1e0d9; --accent:#1c5cab; --wash:#f3f2ee; }
 @media (prefers-color-scheme: dark) { :root { --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781; --rule:#383835; --accent:#86b6ef; --wash:#232321; } }
 * { box-sizing: border-box; }
-body { margin:0; background:var(--surface); color:var(--ink); font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif; }
+body { margin:0; background:var(--surface); color:var(--ink); font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif; overflow-wrap: break-word; }
 main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
 h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1rem; }
 h2 { font-size: 1.35rem; margin: 2.6rem 0 0.6rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
