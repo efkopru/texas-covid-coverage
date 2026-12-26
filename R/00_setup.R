@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Esad Kopru. Apache License 2.0 (LICENSE-CODE): copies must keep this notice and the NOTICE file,
+# which says how to cite this work. https://github.com/efkopru/texas-covid-coverage
+# SPDX-License-Identifier: Apache-2.0
+
 # 00_setup.R -- install the R packages this project needs.
 #
 # Packages that are missing are installed into a project-local library (r-lib/)

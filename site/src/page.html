@@ -188,6 +188,11 @@ dl.gloss dt { font-weight: 600; } dl.gloss dd { margin: 0; color: var(--ink2); }
 #tip .tr .v { font-weight: 600; font-variant-numeric: tabular-nums; } #tip .tr .k { color: var(--ink2); }
 #tip .tn { color: var(--ink2); margin-top: 3px; }
 #nodata { background: var(--wash); border-radius: 8px; padding: 12px 14px; margin: 14px 0; }
+/* the credit under the map, the charts and the county panel, so that a picture of any of them carries it */
+.mapwrap::after, .panel::after, figure.card::after { content: "{{v:credit_short}}"; display: block; margin-top: 8px; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+.byline { margin: 0 0 14px; color: var(--ink2); }
+.cite { background: var(--wash); border-radius: 6px; padding: 10px 12px; overflow-wrap: anywhere; }
+.bib { background: var(--wash); border-radius: 6px; padding: 10px 12px; overflow-x: auto; font: 12.5px ui-monospace, Consolas, monospace; }
 footer { border-top: 1px solid var(--rule); margin-top: 34px; padding-block: 18px 40px; color: var(--muted); font-size: 13px; }
 code { font: 12.5px ui-monospace, Consolas, monospace; background: var(--wash); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
 @media print {
@@ -206,7 +211,7 @@ code { font: 12.5px ui-monospace, Consolas, monospace; background: var(--wash); 
 <header class="bar"><div class="wrap">
   <b>Texas vaccination coverage</b>
   <nav aria-label="Sections"><a href="#map">County map</a><a href="#gaps">Gaps</a><a href="#uptake">Uptake</a><a href="#associations">Associations</a>
-    <a href="#early">First five months</a><a href="#checks">Model checks</a><a href="#method">Method</a></nav>
+    <a href="#early">First five months</a><a href="#checks">Model checks</a><a href="#method">Method</a><a href="#cite">Cite</a></nav>
   <div class="themesw" role="group" aria-label="Colour theme"><button type="button" data-th="auto" aria-pressed="true">Auto</button><button type="button" data-th="light" aria-pressed="false">Light</button><button type="button" data-th="dark" aria-pressed="false">Dark</button></div>
 </div></header>
 
@@ -214,6 +219,7 @@ code { font: 12.5px ui-monospace, Consolas, monospace; background: var(--wash); 
 <section id="overview">
   <p class="kicker">Bayesian spatiotemporal small-area analysis &middot; Texas DSHS records, December 2020 to May 2023</p>
   <h1>COVID-19 vaccination coverage across Texas counties</h1>
+  <p class="byline">By <b>{{v:credit_author}}</b>, {{v:credit_year}} &middot; <a href="#cite">How to cite and reuse</a></p>
   <p class="lede">How first-dose coverage of residents aged 16 and over changed in each county, where the gaps between counties
   opened and widened, and how uptake varied with age composition, household income and recent cases. Every number
   describes vaccine receipt as recorded in the state registry, not willingness.</p>
@@ -410,7 +416,23 @@ code { font: 12.5px ui-monospace, Consolas, monospace; background: var(--wash); 
     <code>docs/03_early_rollout.md</code></span>.
     This page is built from the result tables by <code>R/16_build_site.R</code>.<span id="repolink"></span></p>
 </section>
-<footer>Sources: Texas DSHS "COVID-19 Vaccine Data by County" workbook (Internet Archive captures and verified daily copies); U.S. Census
+
+<section id="cite">
+  <h2>How to cite and reuse</h2>
+  <p>Copyright {{v:credit_copyright}}. Please cite this work as:</p>
+  <p class="cite" id="citetext">{{v:credit_cite}}</p>
+  <p><button type="button" id="copycite">Copy the reference</button></p>
+  <details><summary>Show as BibTeX</summary><pre class="bib">{{v:credit_bibtex}}</pre></details>
+  <ul>
+    <li><b>Text, maps, charts and figures</b> are under the <a rel="license" href="{{v:credit_licence_url}}">Creative Commons Attribution 4.0
+      licence</a> ({{v:credit_licence}}). Anyone who shares or adapts any part must credit {{v:credit_author}}, link to the source and to the
+      licence, and say what was changed.</li>
+    <li><b>The code</b> is under the <a href="{{v:credit_url}}/blob/main/LICENSE-CODE">Apache License 2.0</a>. Copies must keep the copyright
+      notice and the <a href="{{v:credit_url}}/blob/main/NOTICE">NOTICE</a> file, which holds this reference.</li>
+    <li><b>The source records</b> belong to the agencies and publishers they came from. These licences do not cover them.</li>
+  </ul>
+</section>
+<footer>{{v:credit_copyright}}. {{v:credit_licence}}. Sources: Texas DSHS "COVID-19 Vaccine Data by County" workbook (Internet Archive captures and verified daily copies); U.S. Census
   Bureau Vintage 2025 population estimates and ACS 2019-2023; Texas DSHS reported cases. Built {{v:built}}.</footer>
 </main>
 <div id="tip" hidden></div>
@@ -849,10 +871,14 @@ function ctable() { var cols = [['County', function (c) { return c.n; }], ['Adul
   var tb = h('tbody', null, el); idx.forEach(function (i) { var c = C[i], r = h('tr', { 'class': 'pick' }, tb);
     [c.n + (c.x ? ' *' : ''), n0(c.p), pct(c.cb), pct(c.ce), f1(c.ch), c.r == null ? 'n/a' : f2(c.r), pct(c.a)].forEach(function (v) { h('td', null, r, v); });
     r.addEventListener('click', function () { select(i); $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }); }); }
+$('#copycite').addEventListener('click', function () { var b = this, t = $('#citetext'), say = b.textContent, done = function () { b.textContent = 'Reference copied'; setTimeout(function () { b.textContent = say; }, 1800); };
+  var mark = function () { var r = document.createRange(); r.selectNodeContents(t); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.textContent).then(done, mark); else mark(); });
 $('#csv').addEventListener('click', function () { var m = M[st.m], nul = function (v) { return v == null ? '' : v; };
   var rows = [['fips', 'county', 'adults_16plus', 'records_exceed_population', 'early_records_unsettled', 'coverage_2021_05_24', 'coverage_2023_05_09', 'change_points',
-    'relative_uptake', 'relative_uptake_lo', 'relative_uptake_hi', 'share_65plus', 'median_household_income', 'mapped_measure', 'mapped_through', 'mapped_value']];
-  C.forEach(function (c) { rows.push([c.f, c.n, c.p, c.x, c.u, nul(c.cb), nul(c.ce), nul(c.ch), nul(c.r), nul(c.rl), nul(c.rh), nul(c.a), nul(c.inc), '"' + m.name + '"', m.time ? D.dates[st.t].iso : '', nul(m.get(c, st.t))]); });
+    'relative_uptake', 'relative_uptake_lo', 'relative_uptake_hi', 'share_65plus', 'median_household_income', 'mapped_measure', 'mapped_through', 'mapped_value', 'cite_as']];
+  var cite = '"' + $('#citetext').textContent + ' (' + '{{v:credit_licence}}' + ')"';
+  C.forEach(function (c) { rows.push([c.f, c.n, c.p, c.x, c.u, nul(c.cb), nul(c.ce), nul(c.ch), nul(c.r), nul(c.rl), nul(c.rh), nul(c.a), nul(c.inc), '"' + m.name + '"', m.time ? D.dates[st.t].iso : '', nul(m.get(c, st.t)), cite]); });
   var a = h('a', { href: URL.createObjectURL(new Blob([rows.map(function (r) { return r.join(','); }).join('\n')], { type: 'text/csv' })), download: 'texas_counties_' + st.m + '.csv' }, document.body); a.click(); a.remove(); });
 
 /* ---------- section charts and start ---------- */

@@ -1,5 +1,7 @@
 # COVID-19 vaccination coverage across Texas counties, December 2020 to May 2023
 
+By **{{v:credit_author}}**, {{v:credit_year}}. To cite or reuse this work, see [How to cite and reuse](#how-to-cite-and-reuse).
+
 **Summary report.** A county-level study of first-dose COVID-19 vaccination among Texas residents aged 16 and over,
 built from archived Texas Department of State Health Services (DSHS) records and analysed with a Bayesian
 spatiotemporal model. This is the short version; the documents listed at the end hold the detail. Every number
@@ -163,3 +165,5 @@ tables in `outputs/tables/`.
 | [site/index.html](../site/index.html) | Interactive version: county map through time, county comparison, charts |
 | [DETAILS.md](../DETAILS.md) | Project layout, the commands that reproduce every step, and how to trace a number to its source file |
 | [outputs/tables/county_results.csv](../outputs/tables/county_results.csv) | One row per county: recorded coverage, change, modelled relative uptake with intervals |
+
+{{TABLE:How to cite and reuse}}

@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Esad Kopru. Apache License 2.0 (LICENSE-CODE): copies must keep this notice and the NOTICE file,
+# which says how to cite this work. https://github.com/efkopru/texas-covid-coverage
+# SPDX-License-Identifier: Apache-2.0
+
 # _common.R -- shared paths, constants and helpers. Sourced by every script.
 #
 # All scripts are run from the project root:
@@ -9,6 +13,7 @@ if (!file.exists("R/_common.R")) {
   stop("Run scripts from the project root, e.g. Rscript --vanilla R/01_download_sources.R")
 }
 .libPaths(c(file.path(getwd(), "r-lib"), .libPaths()))
+source("R/_credit.R")          # CREDIT: author, reference and terms of reuse
 
 DIR_RAW     <- "data/raw"
 DIR_DERIVED <- "data/derived"

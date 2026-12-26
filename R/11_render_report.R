@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Esad Kopru. Apache License 2.0 (LICENSE-CODE): copies must keep this notice and the NOTICE file,
+# which says how to cite this work. https://github.com/efkopru/texas-covid-coverage
+# SPDX-License-Identifier: Apache-2.0
+
 # 11_render_report.R -- turn the Markdown documents into self-contained HTML.
 #
 #   Rscript --vanilla R/11_render_report.R
@@ -59,22 +63,35 @@ h2, h3, .toc { scroll-margin-top: 3.2rem; }
   .toc { position: fixed; top: 3.2rem; bottom: 0; left: calc(max(18.5rem, 50vw - 30rem) - 17.5rem); width: 16.5rem; margin: 0; padding: 1.1rem 0.6rem 1.5rem 0; background: none; overflow-y: auto; }
 }
 blockquote { margin: 1rem 0; padding: 0.2rem 1rem; border-left: 3px solid var(--rule); color: var(--ink2); }
+.credit { margin-top: 3rem; padding-top: 0.8rem; border-top: 1px solid var(--rule); color: var(--ink2); font-size: 0.85rem; }
 /* on paper: always the light colours, full-width text, and no figure or table row split across pages */
-@page { size: Letter; margin: 19mm 19mm 20mm; }
+@page { size: Letter; margin: 19mm 19mm 20mm;
+  @bottom-left { content: '{{credit}}'; font: 7.5pt system-ui,-apple-system,'Segoe UI',sans-serif; color: #6f6d67; }
+  @bottom-right { content: counter(page) ' / ' counter(pages); font: 7.5pt system-ui,-apple-system,'Segoe UI',sans-serif; color: #6f6d67; } }
 @media print {
-  .bar, .toc { display: none; }
+  .bar, .toc, .credit { display: none; }   /* on paper the credit stands at the foot of every page */
   :root { --surface:#ffffff; --ink:#0b0b0b; --ink2:#3a3936; --muted:#6f6d67; --rule:#cfcdc4; --accent:#1c5cab; --wash:#f3f2ee; }
   body { font-size: 10.5pt; line-height: 1.45; }
   main { max-width: none; padding: 0; }
   h1 { font-size: 19pt; } h2 { font-size: 13.5pt; margin-top: 1.5rem; padding-top: 0.8rem; } h3 { font-size: 11.5pt; }
   h1, h2, h3 { break-after: avoid; }
   p, li { max-width: none; orphans: 3; widows: 3; }
-  img { max-height: 150mm; width: auto; margin-left: auto; margin-right: auto; break-inside: avoid; }
+  img { max-height: 133mm; width: auto; margin-left: auto; margin-right: auto; break-inside: avoid; }
   p:has(> img) { break-after: avoid; margin-bottom: 0; }
   .tablewrap { overflow: visible; break-inside: avoid; } table { width: 100%; font-size: 9pt; } tr { break-inside: avoid; }
   p:has(+ .tablewrap) { break-after: avoid; }
 }
 "
+css <- sub("{{credit}}", CREDIT$short, css, fixed = TRUE)
+credit_foot <- sprintf('<footer class="credit">%s. Text, figures and tables: <a href="%s" rel="license">%s</a>. <a href="#how-to-cite-and-reuse">How to cite and reuse</a></footer>',
+                       CREDIT$copyright, CREDIT$licence_url, CREDIT$licence)
+
+# The files typed by hand must carry the same reference as R/_credit.R
+for (f in c("README.md", "DETAILS.md", "docs/01_source_inventory.md", "outputs/README.md", "data/README.md", "CITATION.cff", "NOTICE")) {
+  t <- paste(readLines(f, encoding = "UTF-8", warn = FALSE), collapse = "\n")
+  need <- if (f == "CITATION.cff") c(CREDIT$title, CREDIT$url, "family-names: Kopru", "given-names: Esad") else if (f == "NOTICE") CREDIT$cite else CREDIT$cite_md
+  if (!all(vapply(need, grepl, TRUE, x = t, fixed = TRUE))) stop(f, " does not carry the reference in R/_credit.R")
+}
 
 # The documents by the names the bar gives them. The map's address holds in the project folder and on the web copy.
 DOCS <- c("00_summary.html" = "Summary", "01_source_inventory.html" = "Sources", "02_report.html" = "Full report",
@@ -129,8 +146,8 @@ render <- function(md_file, html_file, title, description) {
   body <- gsub("</table>", "</table></div>", body, fixed = TRUE)
   html <- paste0('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">',
                  '<meta name="viewport" content="width=device-width, initial-scale=1">',
-                 "<title>", title, "</title>", '<meta name="description" content="', description, '">',
-                 "<style>", css, "</style></head><body>\n", document_bar(basename(html_file)), "<main>\n", body, "\n</main></body></html>\n")
+                 "<title>", title, "</title>", '<meta name="description" content="', description, '">', credit_head(title),
+                 "<style>", css, "</style></head><body>\n", document_bar(basename(html_file)), "<main>\n", body, credit_foot, "\n</main></body></html>\n")
   con <- file(html_file, open = "wb"); writeLines(enc2utf8(html), con, useBytes = TRUE); close(con)
   msg("Wrote %s (%.1f MB)", html_file, file.size(html_file) / 1e6)
 }
@@ -174,7 +191,7 @@ html_to_pdf <- function(html_file, pdf_file) {
   if (is.na(exe)) { msg("No Edge or Chrome found, so %s was not written", pdf_file); return(invisible(FALSE)) }
   html <- paste(readLines(html_file, encoding = "UTF-8", warn = FALSE), collapse = "\n")
   html <- gsub("(?s)<header.*?</header>|<nav.*?</nav>", "", html, perl = TRUE)      # links are of no use on paper
-  html <- gsub('<a href="[^"]*">(.*?)</a>', "\\1", html, perl = TRUE)
+  html <- gsub('<a [^>]*>(.*?)</a>', "\\1", html, perl = TRUE)
   stopifnot(!grepl("<a ", html, fixed = TRUE))
   work <- tempfile("txcov_pdf_"); dir.create(work)
   on.exit(unlink(work, recursive = TRUE), add = TRUE)

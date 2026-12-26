@@ -1,9 +1,14 @@
+# Copyright (c) 2026 Esad Kopru. Apache License 2.0 (LICENSE-CODE): copies must keep this notice and the NOTICE file,
+# which says how to cite this work. https://github.com/efkopru/texas-covid-coverage
+# SPDX-License-Identifier: Apache-2.0
+
 # _report.R -- helpers shared by the scripts that build the Markdown documents
 # from their templates (R/10_report_tables.R and R/15_early_outputs.R).
 #
 # A template contains two kinds of marker:
 #   {{TABLE:title}}   on a line of its own: replaced by the table of that title
 #   {{v:key}}         anywhere in the text: replaced by the value of that key
+# The values {{v:credit_...}} and the block {{TABLE:How to cite and reuse}} come from R/_credit.R in every template.
 # Filling stops with an error if a table or value is missing or a marker is left
 # over, so a document cannot be produced with a gap or drift from the result files.
 
@@ -46,6 +51,7 @@ rerun_values <- function() {
 
 fill_template <- function(template, output, tables, V, quiet = FALSE) {
   tpl <- readLines(template, encoding = "UTF-8", warn = FALSE)
+  V <- c(as.list(V), credit_values()); tables <- c(tables, list("How to cite and reuse" = credit_section()))
   res <- character()
   for (ln in tpl) {
     if (grepl("^[{][{]TABLE:.*[}][}]$", ln)) {

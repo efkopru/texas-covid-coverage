@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Esad Kopru. Apache License 2.0 (LICENSE-CODE): copies must keep this notice and the NOTICE file,
+# which says how to cite this work. https://github.com/efkopru/texas-covid-coverage
+# SPDX-License-Identifier: Apache-2.0
+
 # 18_rerun_check.R -- how closely do the modelled results repeat when the models are fitted again?
 #
 #   Rscript --vanilla R/18_rerun_check.R              every model: steps 6, 7, 9 and 14, 30 to 45 minutes

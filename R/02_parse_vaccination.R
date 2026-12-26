@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Esad Kopru. Apache License 2.0 (LICENSE-CODE): copies must keep this notice and the NOTICE file,
+# which says how to cite this work. https://github.com/efkopru/texas-covid-coverage
+# SPDX-License-Identifier: Apache-2.0
+
 # 02_parse_vaccination.R -- turn the raw vaccination files into tidy tables.
 #
 #   Rscript --vanilla R/02_parse_vaccination.R

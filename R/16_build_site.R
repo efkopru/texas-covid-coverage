@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Esad Kopru. Apache License 2.0 (LICENSE-CODE): copies must keep this notice and the NOTICE file,
+# which says how to cite this work. https://github.com/efkopru/texas-covid-coverage
+# SPDX-License-Identifier: Apache-2.0
+
 # 16_build_site.R -- build the interactive report site from the result files.
 #
 #   Rscript --vanilla R/16_build_site.R
@@ -164,7 +168,9 @@ grid.text("COVID-19 vaccination\ncoverage across\nTexas counties", x = left, y =
           just = c("left", "top"), gp = gpar(fontfamily = f_head, fontface = "bold", fontsize = 40, lineheight = 1.02, col = "#0b0b0b"))
 grid.text("December 2020 to May 2023\n254 counties, from archived state records", x = left, y = unit(1, "npc") - unit(270, "pt"),
           just = c("left", "top"), gp = gpar(fontfamily = f_text, fontsize = 19, lineheight = 1.25, col = "#52514e"))
-grid.text("Map: residents aged 16+ with a first dose, 9 May 2023", x = left, y = unit(40, "pt"), just = c("left", "bottom"),
+grid.text(paste("By", CREDIT$author), x = left, y = unit(1, "npc") - unit(334, "pt"), just = c("left", "top"),
+          gp = gpar(fontfamily = f_text, fontface = "bold", fontsize = 19, col = "#0b0b0b"))
+grid.text(paste0("Map: residents aged 16+ with a first dose, 9 May 2023\n", CREDIT$copyright, " \u00b7 ", CREDIT$licence), x = left, y = unit(40, "pt"), just = c("left", "bottom"),
           gp = gpar(fontfamily = f_text, fontsize = 12, col = "#6f6d67"))
 invisible(dev.off())
 msg("Wrote site/preview.png (%.0f KB)", file.size("site/preview.png") / 1024)
@@ -189,10 +195,16 @@ if (file.exists(tpl)) {
   i <- which(body == '<script src="data.js"></script>')
   stopifnot(length(i) == 1)
   body[i] <- paste0("<script>window.TXDATA = ", js, ";</script>")
+  # the same facts in the form search engines read (schema.org)
+  json_ld <- paste0('<script type="application/ld+json">', jsonlite::toJSON(list(
+    "@context" = "https://schema.org", "@type" = "Dataset", name = CREDIT$title, description = description,
+    url = CREDIT$site, sameAs = CREDIT$url, license = CREDIT$licence_url, creditText = CREDIT$cite, copyrightNotice = CREDIT$copyright,
+    copyrightYear = as.integer(CREDIT$year), creator = list("@type" = "Person", name = CREDIT$author)), auto_unbox = TRUE), '</script>')
   con <- file("site/index.html", open = "wb")
   writeLines(enc2utf8(c('<!doctype html>', '<html lang="en">', '<head>', '<meta charset="utf-8">',
                         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">', title_line,
-                        sprintf('<meta name="description" content="%s">', description), '</head>', '<body>',
+                        sprintf('<meta name="description" content="%s">', description),
+                        credit_head(gsub("<[^>]+>", "", title_line)), json_ld, '</head>', '<body>',
                         body, '</body>', '</html>')), con, useBytes = TRUE)
   close(con)
   msg("Wrote site/index.html (%.0f KB)", file.size("site/index.html") / 1024)

@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Esad Kopru. Apache License 2.0 (LICENSE-CODE): copies must keep this notice and the NOTICE file,
+# which says how to cite this work. https://github.com/efkopru/texas-covid-coverage
+# SPDX-License-Identifier: Apache-2.0
+
 # 04_parse_covariates.R -- denominators, county characteristics, cases, neighbours.
 #
 #   Rscript --vanilla R/04_parse_covariates.R

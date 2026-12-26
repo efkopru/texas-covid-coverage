@@ -1,6 +1,6 @@
 Warning message:
 package 'patchwork' was built under R version 4.6.2 
-00:29:01 | Outputs for model M4 
+18:04:54 | Outputs for model M4 
     model compared_with counties correlation_log_scale median_abs_diff_pct p95_abs_diff_pct max_abs_diff_pct max_diff_county max_diff_county_adults median_abs_diff_pct_over_5000_adults
    <char>        <char>    <int>                 <num>               <num>            <num>            <num>          <char>                  <int>                                <num>
 1:     M0            M4      238             0.9992820           0.4559716         4.255056        11.167332          Borden                    493                            0.4033029
@@ -13,7 +13,7 @@ package 'patchwork' was built under R version 4.6.2
 2:                          8.723720
 3:                          1.314510
 4:                          4.137791
-00:29:56 | County table written: 254 counties, 238 with modelled quantities 
+18:05:19 | County table written: 254 counties, 238 with modelled quantities 
                                                                measure       value
                                                                 <char>       <num>
  1:                                                           Counties 238.0000000
@@ -31,7 +31,7 @@ package 'patchwork' was built under R version 4.6.2
 13: Bottom-fifth counties at baseline still in bottom fifth at end (%)  70.8333333
 14: Unvaccinated share ratio, 10th vs 90th percentile county, baseline   1.4718251
 15:                                      Unvaccinated share ratio, end   2.1697361
-00:29:57 | Correlation of baseline coverage with modelled relative uptake: 0.73 (95% CrI 0.72 to 0.74); hazard ratio per 10 points of baseline coverage: 1.49 (1.47 to 1.50) 
+18:05:19 | Correlation of baseline coverage with modelled relative uptake: 0.73 (95% CrI 0.72 to 0.74); hazard ratio per 10 points of baseline coverage: 1.49 (1.47 to 1.50) 
                           outcome                           predictor              contrast ratio    lo    hi
                            <char>                              <char>                <char> <num> <num> <num>
 1: Uptake hazard among adults not            Share of adults aged 65+ per 1 SD (6.2 points) 0.830 0.780 0.883
@@ -53,13 +53,13 @@ package 'patchwork' was built under R version 4.6.2
 1:               0.9515161
 2:               0.9849598
 3:               0.9917220
-00:29:57 | Counties whose effect differs from the mean of their neighbours with 95% posterior probability: 136 of 238 (68 lower, 68 higher) 
+18:05:20 | Counties whose effect differs from the mean of their neighbours with 95% posterior probability: 136 of 238 (68 lower, 68 higher) 
 Warning messages:
 1: In sn2listw(df, style = style, zero.policy = zero.policy, from_mat2listw = TRUE) :
   neighbour object has 2 sub-graphs
 2: In mat2listw(W[kept_i, kept_i], style = "W", zero.policy = TRUE) :
   neighbour object has 2 sub-graphs
-00:30:00 | Moran's I of the county effects from the non-spatial model (kept counties): 0.475, p = 2.3e-33 
+18:05:22 | Moran's I of the county effects from the non-spatial model (kept counties): 0.475, p = 2.3e-33 
         as_of counties correlation rank_correlation median_diff_points median_abs_diff_points counties_diff_over_5_points counties_diff_over_10_points
        <Date>    <int>       <num>            <num>              <num>                  <num>                       <int>                        <int>
 1: 2021-10-26      238   0.9700424        0.9633111          0.9185497               1.424096                          11                            2
@@ -73,16 +73,16 @@ Index: <month>
 3: 2021-02     1703270    28    4045345      20712235        17.547023     8.784326       3574983         15.506788
 4: 2021-03     4360448    31    8405793      19008965        36.460831    22.288433       7595073         32.944265
 5: 2021-04     3194801    30   11600594      14648517        50.318548    21.809723      11094715         48.124255
-00:30:00 | Figures 
-00:30:01 |   wrote outputs/figures/fig01_unassigned_records.png 
-00:30:02 |   wrote outputs/figures/fig02_recorded_coverage_maps.png 
-00:30:03 |   wrote outputs/figures/fig03_coverage_change_map.png 
-00:30:04 |   wrote outputs/figures/fig06_uptake_curves.png 
-00:30:06 |   wrote outputs/figures/fig07_county_examples.png 
-00:30:09 |   wrote outputs/figures/fig08_relative_uptake_maps.png 
-00:30:11 |   wrote outputs/figures/fig09_relative_uptake_extremes.png 
-00:30:12 |   wrote outputs/figures/fig10_predictor_associations.png 
-00:30:18 |   wrote outputs/figures/fig04_gaps_between_counties.png 
-00:30:19 |   wrote outputs/figures/fig05_validation.png 
-00:30:22 |   wrote outputs/figures/fig11_smoothing_checks.png 
-00:30:22 | Done. 
+18:05:22 | Figures 
+18:05:23 |   wrote outputs/figures/fig01_unassigned_records.png 
+18:05:24 |   wrote outputs/figures/fig02_recorded_coverage_maps.png 
+18:05:24 |   wrote outputs/figures/fig03_coverage_change_map.png 
+18:05:25 |   wrote outputs/figures/fig06_uptake_curves.png 
+18:05:26 |   wrote outputs/figures/fig07_county_examples.png 
+18:05:26 |   wrote outputs/figures/fig08_relative_uptake_maps.png 
+18:05:27 |   wrote outputs/figures/fig09_relative_uptake_extremes.png 
+18:05:27 |   wrote outputs/figures/fig10_predictor_associations.png 
+18:05:28 |   wrote outputs/figures/fig04_gaps_between_counties.png 
+18:05:28 |   wrote outputs/figures/fig05_validation.png 
+18:05:29 |   wrote outputs/figures/fig11_smoothing_checks.png 
+18:05:29 | Done. 

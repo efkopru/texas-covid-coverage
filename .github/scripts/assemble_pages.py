@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Esad Kopru. Apache License 2.0 (LICENSE-CODE): copies must keep this notice and the NOTICE file,
+# which says how to cite this work. https://github.com/efkopru/texas-covid-coverage
+# SPDX-License-Identifier: Apache-2.0
+
 """Arrange the files that GitHub Pages serves.
 
     python3 .github/scripts/assemble_pages.py OUT_DIR
@@ -81,19 +85,21 @@ def head_value(page, pattern):
 site_page = open(os.path.join(out, "site", "index.html"), encoding="utf-8").read()
 site_title = head_value(site_page, r"<title>([^<]+)</title>")
 site_description = head_value(site_page, r'<meta name="description" content="([^"]*)">')
-if not site_title or not site_description:
-    sys.exit("site/index.html needs a title and a description in its head: rebuild it with R/16_build_site.R")
+site_author = head_value(site_page, r'<meta name="author" content="([^"]*)">')
+if not site_title or not site_description or not site_author:
+    sys.exit("site/index.html needs a title, a description and an author in its head: rebuild it with R/16_build_site.R")
 with open(os.path.join(out, "index.html"), "w", encoding="utf-8", newline="\n") as fh:
     fh.write("""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title>
 <meta name="description" content="%s">
+<meta name="author" content="%s">
 <meta http-equiv="refresh" content="0; url=site/">
 </head><body>
-<p><a href="site/">Texas COVID-19 vaccination coverage: the interactive report</a></p>
+<p><a href="site/">Texas COVID-19 vaccination coverage: the interactive report</a>, by %s</p>
 </body></html>
-""" % (html.escape(site_title), html.escape(site_description)))
+""" % (html.escape(site_title), html.escape(site_description), html.escape(site_author), html.escape(site_author)))
 
 # link-preview tags for every page, with full addresses
 owner, name = repo.split("/")
@@ -106,8 +112,9 @@ for path in [os.path.join(out, "index.html"), os.path.join(out, "site", "index.h
     page = open(path, encoding="utf-8").read()
     title = head_value(page, r"<title>([^<]+)</title>")
     description = head_value(page, r'<meta name="description" content="([^"]*)">')
-    if not title or not description or page.count("</head>") != 1:
-        sys.exit("%s needs one head with a title and a description" % rel)
+    author = head_value(page, r'<meta name="author" content="([^"]*)">')
+    if not title or not description or not author or page.count("</head>") != 1:
+        sys.exit("%s needs one head with a title, a description and an author" % rel)
     a = lambda v: html.escape(v, quote=True)
     tags = "\n".join([
         '<link rel="canonical" href="%s">' % a(url),

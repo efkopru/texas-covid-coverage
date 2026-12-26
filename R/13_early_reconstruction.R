@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Esad Kopru. Apache License 2.0 (LICENSE-CODE): copies must keep this notice and the NOTICE file,
+# which says how to cite this work. https://github.com/efkopru/texas-covid-coverage
+# SPDX-License-Identifier: Apache-2.0
+
 # 13_early_reconstruction.R -- county first-dose counts before the main baseline
 # (14 December 2020 to 24 May 2021), under an explicit allocation of the records
 # that had no county at the time.

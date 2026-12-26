@@ -1,5 +1,7 @@
 # Source inventory, study period and outcome definition
 
+By **Esad Kopru**, 2026. To cite or reuse this work, see [How to cite and reuse](#how-to-cite-and-reuse).
+
 Bayesian spatiotemporal small-area analysis of COVID-19 vaccination coverage across Texas counties.
 
 Statements about the data were checked against downloaded files. A few statements rest on other material and say
@@ -296,3 +298,17 @@ All three are standardised to mean 0 and standard deviation 1 across counties (o
 are in [data/derived/covariate_scaling.csv](../data/derived/covariate_scaling.csv). Population density (residents per
 square kilometre of land on 1 July 2021, natural log, standardised; sources E and H) is a fourth predictor in one
 sensitivity variant only ([population_density_county.csv](../outputs/tables/population_density_county.csv)).
+
+## How to cite and reuse
+
+Copyright © 2026 Esad Kopru. Please cite this work as:
+
+> Kopru, E. (2026). *Texas COVID-19 vaccination coverage: Bayesian spatiotemporal small-area analysis*. <https://github.com/efkopru/texas-covid-coverage>
+
+- **Text, figures, result tables and the website** are under the [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/)
+  (CC BY 4.0). Anyone who shares or adapts any part must credit Esad Kopru, link to the source and to the licence, and say
+  what was changed.
+- **The code** is under the [Apache License 2.0](../LICENSE-CODE). Copies must keep the copyright notice and the
+  [NOTICE](../NOTICE) file, which holds this reference.
+- **The source records** in `data/raw/` belong to the agencies and publishers they came from. These licences do not
+  cover them.

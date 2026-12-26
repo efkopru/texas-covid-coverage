@@ -1,5 +1,7 @@
 # Texas COVID-19 vaccination coverage: Bayesian spatiotemporal small-area analysis: full details
 
+By **Esad Kopru**, 2026. To cite or reuse this work, see [How to cite and reuse](#how-to-cite-and-reuse).
+
 This file keeps the project's complete write-up; [README.md](README.md) has the short summary.
 
 
@@ -41,6 +43,7 @@ Start here:
 | `logs/` | Console output of each script run. |
 | `site/` | The interactive report: `index.html` (built, standalone), `preview.png` (the picture link previews show) and `src/page.html` (its template: layout, styles and code). |
 | `.github/` | Publication on the web with GitHub Pages: a workflow and the script that arranges the files it serves. |
+| `LICENSE`, `LICENSE-CODE`, `NOTICE`, `CITATION.cff` | Terms of reuse for the content and for the code, the notice that copies of the code must carry, and the reference in the form that GitHub and reference managers read. |
 | `r-lib/` | Project-local R package library created by `R/00_setup.R`. |
 
 ## What a copy from GitHub does not contain
@@ -105,7 +108,8 @@ Rscript --vanilla R/18_rerun_check.R           # optional: fits every model agai
 Steps 13-15 and 17 are numbered after the main pipeline because they were added to it; run them before steps 11
 and 12 so that the HTML copies and the audit cover them. The summary, the main report and the extension in `docs/`
 are filled from templates beside them (`*_template.md`), so edit the template, not the filled document. The source
-inventory (`docs/01_source_inventory.md`) has no template and is edited directly. The variants of step 14 can be run
+inventory (`docs/01_source_inventory.md`) has no template and is edited directly. The author, the reference and the terms of
+reuse are kept in `R/_credit.R`, which the documents, the figures and the site take them from. The variants of step 14 can be run
 side by side (`R/14_early_models.R H`, `... A,N`, `... HU,HE`, then `... tables`). Step 9 also takes a list, for
 example `R/09_sensitivity.R S13,S14,ages`: it fits only those and leaves the other rows of its tables as they were.
 
@@ -162,6 +166,20 @@ Every result table carries county FIPS codes and interval numbers. From there:
   the reconstructed count for each county and boundary edition, and `data/derived/early_county_allocation.csv` the
   records each county received on 15 April 2021. `R/12_audit_trace.R` recomputes four of these from the raw daily
   files.
+
+## How to cite and reuse
+
+Copyright © 2026 Esad Kopru. Please cite this work as:
+
+> Kopru, E. (2026). *Texas COVID-19 vaccination coverage: Bayesian spatiotemporal small-area analysis*. <https://github.com/efkopru/texas-covid-coverage>
+
+- **Text, figures, result tables and the website** are under the [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/)
+  (CC BY 4.0). Anyone who shares or adapts any part must credit Esad Kopru, link to the source and to the licence, and say
+  what was changed.
+- **The code** is under the [Apache License 2.0](LICENSE-CODE). Copies must keep the copyright notice and the
+  [NOTICE](NOTICE) file, which holds this reference.
+- **The source records** in `data/raw/` belong to the agencies and publishers they came from. These licences do not
+  cover them.
 
 ## Data licences and attribution
 

@@ -1,5 +1,7 @@
 # Extension: county coverage and uptake from the first doses, 14 December 2020 to 24 May 2021
 
+By **Esad Kopru**, 2026. To cite or reuse this work, see [How to cite and reuse](#how-to-cite-and-reuse).
+
 This document extends the analysis in [02_report.md](02_report.md) back to the start of the rollout. The main
 report begins on 24 May 2021 because county counts before mid-April 2021 are incomplete: a share of recipients had
 no county on record, and that share differed from county to county. Going further back requires an assumption
@@ -485,3 +487,17 @@ Rscript --vanilla R/15_early_outputs.R          # tables, figures 12-16 and this
 | Modelled uptake for every county and early interval, with intervals | [early_modelled_uptake.csv](../outputs/tables/early_modelled_uptake.csv) |
 | County relative uptake by period | [early_relative_uptake_by_period.csv](../outputs/tables/early_relative_uptake_by_period.csv) |
 | DSHS news releases on eligibility (archived copies) | `data/raw/dshs_news/` |
+
+## How to cite and reuse
+
+Copyright © 2026 Esad Kopru. Please cite this work as:
+
+> Kopru, E. (2026). *Texas COVID-19 vaccination coverage: Bayesian spatiotemporal small-area analysis*. <https://github.com/efkopru/texas-covid-coverage>
+
+- **Text, figures, result tables and the website** are under the [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/)
+  (CC BY 4.0). Anyone who shares or adapts any part must credit Esad Kopru, link to the source and to the licence, and say
+  what was changed.
+- **The code** is under the [Apache License 2.0](../LICENSE-CODE). Copies must keep the copyright notice and the
+  [NOTICE](../NOTICE) file, which holds this reference.
+- **The source records** in `data/raw/` belong to the agencies and publishers they came from. These licences do not
+  cover them.

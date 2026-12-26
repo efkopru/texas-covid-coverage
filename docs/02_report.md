@@ -1,5 +1,7 @@
 # Bayesian spatiotemporal small-area analysis of COVID-19 vaccination coverage across Texas counties
 
+By **Esad Kopru**, 2026. To cite or reuse this work, see [How to cite and reuse](#how-to-cite-and-reuse).
+
 Results report. The companion document, [01_source_inventory.md](01_source_inventory.md), lists every source, what
 was verified in it, and why the age group, time intervals and study period differ from the original proposal.
 
@@ -856,3 +858,17 @@ by [R/08_outputs.R](../R/08_outputs.R).
 | Recorded coverage over the population of July 2021 and of each date | [coverage_population_date.csv](../outputs/tables/coverage_population_date.csv), [coverage_population_date_county.csv](../outputs/tables/coverage_population_date_county.csv) |
 | Analysis dataset | [panel.csv](../data/derived/panel.csv) |
 | Extension to December 2020 - May 2021 | [03_early_rollout.md](03_early_rollout.md) |
+
+## How to cite and reuse
+
+Copyright © 2026 Esad Kopru. Please cite this work as:
+
+> Kopru, E. (2026). *Texas COVID-19 vaccination coverage: Bayesian spatiotemporal small-area analysis*. <https://github.com/efkopru/texas-covid-coverage>
+
+- **Text, figures, result tables and the website** are under the [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/)
+  (CC BY 4.0). Anyone who shares or adapts any part must credit Esad Kopru, link to the source and to the licence, and say
+  what was changed.
+- **The code** is under the [Apache License 2.0](../LICENSE-CODE). Copies must keep the copyright notice and the
+  [NOTICE](../NOTICE) file, which holds this reference.
+- **The source records** in `data/raw/` belong to the agencies and publishers they came from. These licences do not
+  cover them.

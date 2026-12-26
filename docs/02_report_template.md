@@ -1,5 +1,7 @@
 # Bayesian spatiotemporal small-area analysis of COVID-19 vaccination coverage across Texas counties
 
+By **{{v:credit_author}}**, {{v:credit_year}}. To cite or reuse this work, see [How to cite and reuse](#how-to-cite-and-reuse).
+
 Results report. The companion document, [01_source_inventory.md](01_source_inventory.md), lists every source, what
 was verified in it, and why the age group, time intervals and study period differ from the original proposal.
 
@@ -647,3 +649,5 @@ by [R/08_outputs.R](../R/08_outputs.R).
 | Recorded coverage over the population of July 2021 and of each date | [coverage_population_date.csv](../outputs/tables/coverage_population_date.csv), [coverage_population_date_county.csv](../outputs/tables/coverage_population_date_county.csv) |
 | Analysis dataset | [panel.csv](../data/derived/panel.csv) |
 | Extension to December 2020 - May 2021 | [03_early_rollout.md](03_early_rollout.md) |
+
+{{TABLE:How to cite and reuse}}

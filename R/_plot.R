@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Esad Kopru. Apache License 2.0 (LICENSE-CODE): copies must keep this notice and the NOTICE file,
+# which says how to cite this work. https://github.com/efkopru/texas-covid-coverage
+# SPDX-License-Identifier: Apache-2.0
+
 # _plot.R -- shared chart styling.
 #
 # Colour roles follow one rule each: a single blue ramp for magnitude, a
@@ -53,10 +57,15 @@ theme_tx_map <- function(base_size = 11) {
           axis.line.x = element_blank(), panel.grid.major = element_blank())
 }
 
+# The figure is drawn at the size asked for, with a strip below it that names the author and the terms of reuse
+CREDIT_STRIP <- 0.24   # inches
 save_fig <- function(p, name, width, height) {
   f <- file.path(DIR_FIG, paste0(name, ".png"))
-  ragg::agg_png(f, width = width, height = height, units = "in", res = 200, background = PAL$surface)
-  print(p)
+  ragg::agg_png(f, width = width, height = height + CREDIT_STRIP, units = "in", res = 200, background = PAL$surface)
+  grid::grid.newpage()
+  print(p, vp = grid::viewport(y = 1, just = "top", height = grid::unit(height, "in")))
+  grid::grid.text(CREDIT$short, x = grid::unit(14, "pt"), y = grid::unit(0.15, "in"), just = c("left", "centre"),
+                  gp = grid::gpar(fontfamily = FONT, fontsize = 7.5, col = PAL$ink2))
   invisible(dev.off())
   msg("  wrote %s", f)
 }

@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Esad Kopru. Apache License 2.0 (LICENSE-CODE): copies must keep this notice and the NOTICE file,
+# which says how to cite this work. https://github.com/efkopru/texas-covid-coverage
+# SPDX-License-Identifier: Apache-2.0
+
 # 14_early_models.R -- the uptake model on the extended series, 14 December 2020
 # to 9 May 2023 (six reconstructed early intervals followed by the twelve main
 # ones), with predictor associations allowed to differ between periods.

@@ -1,5 +1,7 @@
 # Extension: county coverage and uptake from the first doses, 14 December 2020 to 24 May 2021
 
+By **{{v:credit_author}}**, {{v:credit_year}}. To cite or reuse this work, see [How to cite and reuse](#how-to-cite-and-reuse).
+
 This document extends the analysis in [02_report.md](02_report.md) back to the start of the rollout. The main
 report begins on 24 May 2021 because county counts before mid-April 2021 are incomplete: a share of recipients had
 no county on record, and that share differed from county to county. Going further back requires an assumption
@@ -341,3 +343,5 @@ Rscript --vanilla R/15_early_outputs.R          # tables, figures 12-16 and this
 | Modelled uptake for every county and early interval, with intervals | [early_modelled_uptake.csv](../outputs/tables/early_modelled_uptake.csv) |
 | County relative uptake by period | [early_relative_uptake_by_period.csv](../outputs/tables/early_relative_uptake_by_period.csv) |
 | DSHS news releases on eligibility (archived copies) | `data/raw/dshs_news/` |
+
+{{TABLE:How to cite and reuse}}

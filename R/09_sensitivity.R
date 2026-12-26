@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Esad Kopru. Apache License 2.0 (LICENSE-CODE): copies must keep this notice and the NOTICE file,
+# which says how to cite this work. https://github.com/efkopru/texas-covid-coverage
+# SPDX-License-Identifier: Apache-2.0
+
 # 09_sensitivity.R -- how much do the conclusions depend on the choices made?
 #
 #   Rscript --vanilla R/09_sensitivity.R [what]      e.g.  S13,S14   or  ages

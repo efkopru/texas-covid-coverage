@@ -1,9 +1,11 @@
 # COVID-19 vaccination coverage across Texas counties, December 2020 to May 2023
 
+By **Esad Kopru**, 2026. To cite or reuse this work, see [How to cite and reuse](#how-to-cite-and-reuse).
+
 **Summary report.** A county-level study of first-dose COVID-19 vaccination among Texas residents aged 16 and over,
 built from archived Texas Department of State Health Services (DSHS) records and analysed with a Bayesian
 spatiotemporal model. This is the short version; the documents listed at the end hold the detail. Every number
-below is filled in from the same result files as those documents. Built 24 December 2026.
+below is filled in from the same result files as those documents. Built 25 December 2026.
 
 Three words have a fixed meaning throughout. **Recorded** is a count from the DSHS registry divided by a Census
 population estimate. **Reconstructed** applies before 24 May 2021: the published county count plus the county's
@@ -171,3 +173,17 @@ tables in `outputs/tables/`.
 | [site/index.html](../site/index.html) | Interactive version: county map through time, county comparison, charts |
 | [DETAILS.md](../DETAILS.md) | Project layout, the commands that reproduce every step, and how to trace a number to its source file |
 | [outputs/tables/county_results.csv](../outputs/tables/county_results.csv) | One row per county: recorded coverage, change, modelled relative uptake with intervals |
+
+## How to cite and reuse
+
+Copyright © 2026 Esad Kopru. Please cite this work as:
+
+> Kopru, E. (2026). *Texas COVID-19 vaccination coverage: Bayesian spatiotemporal small-area analysis*. <https://github.com/efkopru/texas-covid-coverage>
+
+- **Text, figures, result tables and the website** are under the [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/)
+  (CC BY 4.0). Anyone who shares or adapts any part must credit Esad Kopru, link to the source and to the licence, and say
+  what was changed.
+- **The code** is under the [Apache License 2.0](../LICENSE-CODE). Copies must keep the copyright notice and the
+  [NOTICE](../NOTICE) file, which holds this reference.
+- **The source records** in `data/raw/` belong to the agencies and publishers they came from. These licences do not
+  cover them.

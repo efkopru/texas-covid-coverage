@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use any part of this work, please cite it as below."
+title: "Texas COVID-19 vaccination coverage: Bayesian spatiotemporal small-area analysis"
+type: software
+authors:
+  - family-names: Kopru
+    given-names: Esad
+repository-code: "https://github.com/efkopru/texas-covid-coverage"
+url: "https://efkopru.github.io/texas-covid-coverage/"
+preferred-citation:
+  type: generic
+  title: "Texas COVID-19 vaccination coverage: Bayesian spatiotemporal small-area analysis"
+  authors:
+    - family-names: Kopru
+      given-names: Esad
+  year: 2026
+  url: "https://github.com/efkopru/texas-covid-coverage"

@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Texas vaccination study: source inventory</title><meta name="description" content="Every source of the Texas county vaccination study, what was verified in it, and why the age group, time intervals and study period differ from the proposal."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Texas vaccination study: source inventory</title><meta name="description" content="Every source of the Texas county vaccination study, what was verified in it, and why the age group, time intervals and study period differ from the proposal."><meta name="author" content="Esad Kopru"><meta name="copyright" content="© 2026 Esad Kopru. CC BY 4.0"><link rel="license" href="https://creativecommons.org/licenses/by/4.0/"><meta name="citation_title" content="Texas vaccination study: source inventory"><meta name="citation_author" content="Kopru, Esad"><meta name="citation_publication_date" content="2026">
+<!-- Copyright © 2026 Esad Kopru. Text, figures and tables: CC BY 4.0. Code: Apache License 2.0.
+     Cite as: Kopru, E. (2026). Texas COVID-19 vaccination coverage: Bayesian spatiotemporal small-area analysis. https://github.com/efkopru/texas-covid-coverage -->
+<style>
 :root { --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781; --rule:#e1e0d9; --accent:#1c5cab; --wash:#f3f2ee; }
 @media (prefers-color-scheme: dark) { :root { --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781; --rule:#383835; --accent:#86b6ef; --wash:#232321; } }
 * { box-sizing: border-box; }
@@ -44,17 +47,20 @@ h2, h3, .toc { scroll-margin-top: 3.2rem; }
   .toc { position: fixed; top: 3.2rem; bottom: 0; left: calc(max(18.5rem, 50vw - 30rem) - 17.5rem); width: 16.5rem; margin: 0; padding: 1.1rem 0.6rem 1.5rem 0; background: none; overflow-y: auto; }
 }
 blockquote { margin: 1rem 0; padding: 0.2rem 1rem; border-left: 3px solid var(--rule); color: var(--ink2); }
+.credit { margin-top: 3rem; padding-top: 0.8rem; border-top: 1px solid var(--rule); color: var(--ink2); font-size: 0.85rem; }
 /* on paper: always the light colours, full-width text, and no figure or table row split across pages */
-@page { size: Letter; margin: 19mm 19mm 20mm; }
+@page { size: Letter; margin: 19mm 19mm 20mm;
+  @bottom-left { content: '© 2026 Esad Kopru · CC BY 4.0 · github.com/efkopru/texas-covid-coverage'; font: 7.5pt system-ui,-apple-system,'Segoe UI',sans-serif; color: #6f6d67; }
+  @bottom-right { content: counter(page) ' / ' counter(pages); font: 7.5pt system-ui,-apple-system,'Segoe UI',sans-serif; color: #6f6d67; } }
 @media print {
-  .bar, .toc { display: none; }
+  .bar, .toc, .credit { display: none; }   /* on paper the credit stands at the foot of every page */
   :root { --surface:#ffffff; --ink:#0b0b0b; --ink2:#3a3936; --muted:#6f6d67; --rule:#cfcdc4; --accent:#1c5cab; --wash:#f3f2ee; }
   body { font-size: 10.5pt; line-height: 1.45; }
   main { max-width: none; padding: 0; }
   h1 { font-size: 19pt; } h2 { font-size: 13.5pt; margin-top: 1.5rem; padding-top: 0.8rem; } h3 { font-size: 11.5pt; }
   h1, h2, h3 { break-after: avoid; }
   p, li { max-width: none; orphans: 3; widows: 3; }
-  img { max-height: 150mm; width: auto; margin-left: auto; margin-right: auto; break-inside: avoid; }
+  img { max-height: 133mm; width: auto; margin-left: auto; margin-right: auto; break-inside: avoid; }
   p:has(> img) { break-after: avoid; margin-bottom: 0; }
   .tablewrap { overflow: visible; break-inside: avoid; } table { width: 100%; font-size: 9pt; } tr { break-inside: avoid; }
   p:has(+ .tablewrap) { break-after: avoid; }
@@ -63,6 +69,7 @@ blockquote { margin: 1rem 0; padding: 0.2rem 1rem; border-left: 3px solid var(--
 <header class="bar"><nav aria-label="Documents"><a class="up" href="#contents">Contents</a><a href="../site/index.html">Interactive map</a><a href="00_summary.html">Summary</a><span aria-current="page">Sources</span><a href="02_report.html">Full report</a><a href="03_early_rollout.html">Early rollout</a></nav></header>
 <main>
 <h1>Source inventory, study period and outcome definition</h1>
+<p>By <strong>Esad Kopru</strong>, 2026. To cite or reuse this work, see <a href="#how-to-cite-and-reuse">How to cite and reuse</a>.</p>
 <p>Bayesian spatiotemporal small-area analysis of COVID-19 vaccination coverage across Texas counties.</p>
 <p>Statements about the data were checked against downloaded files. A few statements rest on other material and say
 so where they occur: a news report (how county is assigned), press reports (the day Phase 1B vaccination began) and
@@ -72,7 +79,7 @@ The checks are in <a href="../R/03_verify_vaccination.R">R/03_verify_vaccination
 <a href="../logs/03_verify_vaccination.log">logs/03_verify_vaccination.log</a> and the tables named <code>verify_*.csv</code> in
 <a href="../outputs/tables">outputs/tables</a>. Sources were retrieved on 20 November 2026; the DSHS news releases (source I)
 on 21 November 2026.</p>
-<nav class="toc" id="contents" aria-label="Contents"><p>Contents</p><ul><li><a href="#1-what-the-verification-found">1. What the verification found</a></li><li><a href="#2-decisions-that-follow">2. Decisions that follow</a></li><li><a href="#3-source-inventory">3. Source inventory</a><ul><li><a href="#a-texas-dshs-covid-19-vaccine-data-by-county-workbook-primary-source">A. Texas DSHS, &quot;COVID-19 Vaccine Data by County&quot; workbook (primary source)</a></li><li><a href="#b-daily-csv-copies-of-the-workbooks-by-county-sheet-verification-and-revision-history">B. Daily CSV copies of the workbook's &quot;By County&quot; sheet (verification and revision history)</a></li><li><a href="#c-cdc-covid-19-vaccinations-in-the-united-states-county-cross-check-only">C. CDC, &quot;COVID-19 Vaccinations in the United States, County&quot; (cross-check only)</a></li><li><a href="#d-county-health-departments">D. County health departments</a></li><li><a href="#e-us-census-bureau-population-estimates-vintage-2025-denominators-age-composition">E. U.S. Census Bureau population estimates, Vintage 2025 (denominators, age composition)</a></li><li><a href="#f-american-community-survey-2019-2023-five-year-estimates-median-household-income">F. American Community Survey 2019-2023 five-year estimates (median household income)</a></li><li><a href="#g-texas-dshs-reported-covid-19-cases-by-county">G. Texas DSHS reported COVID-19 cases by county</a></li><li><a href="#h-census-bureau-county-boundaries-and-adjacency">H. Census Bureau county boundaries and adjacency</a></li><li><a href="#i-texas-dshs-news-releases-on-vaccine-eligibility-timeline-only">I. Texas DSHS news releases on vaccine eligibility (timeline only)</a></li></ul></li><li><a href="#4-checks-requested-in-the-study-brief">4. Checks requested in the study brief</a><ul><li><a href="#41-county-of-residence">4.1 County of residence</a></li><li><a href="#42-age-eligibility">4.2 Age eligibility</a></li><li><a href="#43-missing-or-suppressed-values">4.3 Missing or suppressed values</a></li><li><a href="#44-retrospective-revisions">4.4 Retrospective revisions</a></li><li><a href="#45-reporting-backlogs">4.5 Reporting backlogs</a></li><li><a href="#46-rounded-or-capped-percentages">4.6 Rounded or capped percentages</a></li></ul></li><li><a href="#5-outcome-definitions">5. Outcome definitions</a></li><li><a href="#6-predictors">6. Predictors</a></li></ul></nav>
+<nav class="toc" id="contents" aria-label="Contents"><p>Contents</p><ul><li><a href="#1-what-the-verification-found">1. What the verification found</a></li><li><a href="#2-decisions-that-follow">2. Decisions that follow</a></li><li><a href="#3-source-inventory">3. Source inventory</a><ul><li><a href="#a-texas-dshs-covid-19-vaccine-data-by-county-workbook-primary-source">A. Texas DSHS, &quot;COVID-19 Vaccine Data by County&quot; workbook (primary source)</a></li><li><a href="#b-daily-csv-copies-of-the-workbooks-by-county-sheet-verification-and-revision-history">B. Daily CSV copies of the workbook's &quot;By County&quot; sheet (verification and revision history)</a></li><li><a href="#c-cdc-covid-19-vaccinations-in-the-united-states-county-cross-check-only">C. CDC, &quot;COVID-19 Vaccinations in the United States, County&quot; (cross-check only)</a></li><li><a href="#d-county-health-departments">D. County health departments</a></li><li><a href="#e-us-census-bureau-population-estimates-vintage-2025-denominators-age-composition">E. U.S. Census Bureau population estimates, Vintage 2025 (denominators, age composition)</a></li><li><a href="#f-american-community-survey-2019-2023-five-year-estimates-median-household-income">F. American Community Survey 2019-2023 five-year estimates (median household income)</a></li><li><a href="#g-texas-dshs-reported-covid-19-cases-by-county">G. Texas DSHS reported COVID-19 cases by county</a></li><li><a href="#h-census-bureau-county-boundaries-and-adjacency">H. Census Bureau county boundaries and adjacency</a></li><li><a href="#i-texas-dshs-news-releases-on-vaccine-eligibility-timeline-only">I. Texas DSHS news releases on vaccine eligibility (timeline only)</a></li></ul></li><li><a href="#4-checks-requested-in-the-study-brief">4. Checks requested in the study brief</a><ul><li><a href="#41-county-of-residence">4.1 County of residence</a></li><li><a href="#42-age-eligibility">4.2 Age eligibility</a></li><li><a href="#43-missing-or-suppressed-values">4.3 Missing or suppressed values</a></li><li><a href="#44-retrospective-revisions">4.4 Retrospective revisions</a></li><li><a href="#45-reporting-backlogs">4.5 Reporting backlogs</a></li><li><a href="#46-rounded-or-capped-percentages">4.6 Rounded or capped percentages</a></li></ul></li><li><a href="#5-outcome-definitions">5. Outcome definitions</a></li><li><a href="#6-predictors">6. Predictors</a></li><li><a href="#how-to-cite-and-reuse">How to cite and reuse</a></li></ul></nav>
 <h2 id="1-what-the-verification-found">1. What the verification found</h2>
 <ol>
 <li><strong>The proposed outcome (first dose, adults 18+, by county and month) cannot be built for the main rollout.</strong>
@@ -723,6 +730,20 @@ acceptance, which would need survey data.</p>
 are in <a href="../data/derived/covariate_scaling.csv">data/derived/covariate_scaling.csv</a>. Population density (residents per
 square kilometre of land on 1 July 2021, natural log, standardised; sources E and H) is a fourth predictor in one
 sensitivity variant only (<a href="../outputs/tables/population_density_county.csv">population_density_county.csv</a>).</p>
-
+<h2 id="how-to-cite-and-reuse">How to cite and reuse</h2>
+<p>Copyright © 2026 Esad Kopru. Please cite this work as:</p>
+<blockquote>
+<p>Kopru, E. (2026). <em>Texas COVID-19 vaccination coverage: Bayesian spatiotemporal small-area analysis</em>. <a href="https://github.com/efkopru/texas-covid-coverage">https://github.com/efkopru/texas-covid-coverage</a></p>
+</blockquote>
+<ul>
+<li><strong>Text, figures, result tables and the website</strong> are under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 licence</a>
+(CC BY 4.0). Anyone who shares or adapts any part must credit Esad Kopru, link to the source and to the licence, and say
+what was changed.</li>
+<li><strong>The code</strong> is under the <a href="../LICENSE-CODE">Apache License 2.0</a>. Copies must keep the copyright notice and the
+<a href="../NOTICE">NOTICE</a> file, which holds this reference.</li>
+<li><strong>The source records</strong> in <code>data/raw/</code> belong to the agencies and publishers they came from. These licences do not
+cover them.</li>
+</ul>
+<footer class="credit">© 2026 Esad Kopru. Text, figures and tables: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. <a href="#how-to-cite-and-reuse">How to cite and reuse</a></footer>
 </main></body></html>
 
